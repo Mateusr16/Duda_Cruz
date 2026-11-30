@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  PÁGINA DA ENTREGA — esqueleto (estrutura) da página.
+  Você NÃO precisa mexer aqui.
+    • Textos, nomes e data ........ config.js
+    • Fotos, vídeos e música ...... pastas dentro de "assets" + duplo clique em atualizar-galeria.bat
+    • Visual (cores, fontes) ...... assets/css/style.css
+  Leia o manual.html para o passo a passo.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24291c">
+<title>Gabriela & Matheus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="locked">
+<div class="progress" id="progress"></div>
+<canvas id="dust"></canvas>
+
+<!-- ===== PRIMEIRA TELA (com vídeo) ===== -->
+<div class="intro" id="intro">
+  <div class="intro-bg" id="introBg"></div>
+  <video class="intro-video" id="introVideo" autoplay muted loop playsinline preload="auto"></video>
+  <div class="intro-shade"></div>
+  <div class="intro-frame"></div>
+  <div class="intro-flash"></div>
+  <div class="intro-inner">
+    <div class="eyebrow" id="introEyebrow">Eduarda Neves Videomaker apresenta</div>
+    <h1 class="serif" id="introNames">Gabriela <span>&</span> Matheus</h1>
+    <div class="intro-date" id="introDate">13 DE NOVEMBRO DE 2026</div>
+    <div><button class="open-btn" id="openBtn">Abrir minha entrega&nbsp; ↗</button></div>
+    <div class="music-hint" id="introHint">♪ &nbsp;Com trilha sonora</div>
+  </div>
+</div>
+
+<main>
+<!-- ===== CAPA ===== -->
+<section class="cover" id="inicio">
+  <div class="cover-par" id="coverPar"><div class="cover-bg" id="coverBg"></div></div>
+  <div class="cover-content">
+    <div class="eyebrow rise" style="--d:.2s" id="coverEyebrow">Uma história para sempre</div>
+    <h2 class="serif" id="coverNames"></h2>
+    <p class="rise" style="--d:1.6s" id="coverDate">13 de novembro de 2026</p>
+  </div>
+  <div class="scroll-cue"><span id="cueText">Role para ver sua coleção</span><i></i></div>
+</section>
+
+<!-- ===== VÍDEOS ===== -->
+<section class="section videos" id="filmes">
+  <div class="section-head reveal">
+    <div class="eyebrow" id="videosEyebrow">Em movimento</div>
+    <h2 class="serif" id="videosTitle">Os vídeos da sua história</h2>
+    <div class="orn">✦</div>
+    <p id="videosSub">Alguns instantes para reviver esse dia tão especial.</p>
+  </div>
+  <div class="video-grid" id="videoGrid"></div>
+</section>
+
+<!-- ===== FOTOS ===== -->
+<section class="section gallery" id="galeria">
+  <div class="section-head reveal">
+    <div class="eyebrow" id="galEyebrow">Cada detalhe, uma lembrança</div>
+    <h2 class="serif" id="galTitle">Sua coleção</h2>
+    <div class="orn">✦</div>
+    <p id="galSub">Uma seleção de momentos felizes.</p>
+  </div>
+  <div class="filters reveal" id="filters"></div>
+  <div class="photo-grid" id="photoGrid"></div>
+  <p class="gallery-note" id="galNote"></p>
+</section>
+
+<!-- ===== MENSAGEM FINAL ===== -->
+<section class="section letter">
+  <div class="letter-inner reveal">
+    <div class="eyebrow" id="letterEyebrow">Uma mensagem especial</div>
+    <h2 class="serif" id="letterTitle">Com carinho</h2>
+    <div class="orn">✦</div>
+    <p id="letterText"></p>
+    <div class="signature" id="signature"></div>
+    <div class="actions">
+      <button class="action primary" id="shareBtn">♡&nbsp; Compartilhar este momento</button>
+      <button class="action" id="replayBtn">↶&nbsp; Rever desde o começo</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="footer"></footer>
+
+<button class="music hide" id="musicBtn" aria-label="Ligar ou desligar a música">
+  <span class="eq"><i></i><i></i><i></i><i></i></span><span id="musicLabel">Música</span>
+</button>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lbClose" aria-label="Fechar">×</button>
+  <button class="prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <div id="lightboxContent"></div>
+  <button class="next" id="lbNext" aria-label="Próxima">›</button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+<div class="toast" id="toast">Link copiado!</div>
+
+<!-- Ordem importa: 1) suas configurações  2) lista de arquivos (gerada)  3) o código da página -->
+<script src="config.js"></script>
+<script src="assets/js/galeria.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

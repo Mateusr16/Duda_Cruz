@@ -1,0 +1,454 @@
+# Galeria02 — Álbum de fotografia (flipbook)
+
+Página estática de entrega de fotos e vídeos em formato de **álbum de fotografia**: capa fechada, abertura com várias folhas passando, páginas que **curvam ao virar** (no estilo Real3D Flipbook) e vídeos tocando sem som dentro das páginas.
+
+- **Sem framework e sem build:** HTML, CSS e JavaScript puros.
+- **Hospedagem:** qualquer servidor estático (GitHub Pages, Netlify, Vercel…) ou abrindo o `index.html` direto no navegador.
+- **Conteúdo dirigido por pastas:** um script Python lê `assets/` e gera a lista de arquivos (`assets/js/galeria.js`).
+
+> Para quem não é técnico, existe o **`manual.html`** (passo a passo com imagens de pastas, sem código). Este README é a versão técnica.
+
+---
+
+## Sumário
+
+1. [Início rápido](#1-início-rápido)
+2. [Estrutura do projeto](#2-estrutura-do-projeto)
+3. [Fluxo de dados](#3-fluxo-de-dados)
+4. [Configuração (`config.js`)](#4-configuração-configjs)
+5. [Gerador da galeria (`gerar_galeria.py`)](#5-gerador-da-galeria-gerar_galeriapy)
+6. [Montagem das páginas](#6-montagem-das-páginas)
+7. [Motor de virada de página](#7-motor-de-virada-de-página)
+8. [Navegação e interação](#8-navegação-e-interação)
+9. [Vídeos, carregamento e desempenho](#9-vídeos-carregamento-e-desempenho)
+10. [Áudio](#10-áudio)
+11. [Estilo (`style.css`)](#11-estilo-stylecss)
+12. [Publicação no GitHub Pages](#12-publicação-no-github-pages)
+13. [Recomendações de mídia](#13-recomendações-de-mídia)
+14. [Solução de problemas](#14-solução-de-problemas)
+15. [Ajustes finos e pontos de extensão](#15-ajustes-finos-e-pontos-de-extensão)
+
+---
+
+## 1. Início rápido
+
+```text
+1. Coloque as mídias:
+   assets/fotos/    fotos (.jpg .jpeg .png .webp .avif .gif) — subpastas permitidas
+   assets/video/    vídeos (.mp4 .webm .mov .m4v)
+   assets/capa/     1 imagem para a janela da capa (opcional)
+   assets/musica/   1 música (.mp3 .m4a .ogg .wav .aac) (opcional)
+
+2. Gere a lista de arquivos:
+   Windows: duplo clique em atualizar-galeria.bat
+   Terminal: python gerar_galeria.py
+
+3. Edite nomes, data e textos em config.js
+
+4. Abra index.html (ou publique a pasta)
+```
+
+Requisito para o passo 2: **Python 3.8+** (só a biblioteca padrão). O `.bat` tenta `py` e depois `python`.
+
+---
+
+## 2. Estrutura do projeto
+
+```text
+Galeria02/
+├─ index.html              Esqueleto: palco, livro (board + 2 slots), botões, música
+├─ config.js               window.CONFIG — textos, nomes, data, layout das páginas, áudio
+├─ gerar_galeria.py        Varre assets/ e escreve assets/js/galeria.js
+├─ atualizar-galeria.bat   Atalho Windows para rodar o gerador
+├─ manual.html             Manual não técnico
+├─ LEIA-ME.txt             Resumo rápido
+├─ README.md               Este arquivo
+└─ assets/
+   ├─ fotos/  video/  capa/  musica/      Mídias (cada pasta tem um COLOQUE-AQUI.txt)
+   ├─ css/style.css                       Visual completo
+   └─ js/
+      ├─ galeria.js                       GERADO — window.GALERIA (não editar à mão)
+      └─ app.js                           Toda a lógica (IIFE, sem dependências)
+```
+
+A ordem dos scripts no fim do `index.html` é obrigatória:
+
+```html
+<script src="config.js"></script>          <!-- 1. window.CONFIG  -->
+<script src="assets/js/galeria.js"></script><!-- 2. window.GALERIA -->
+<script src="assets/js/app.js"></script>    <!-- 3. lê os dois e monta o álbum -->
+```
+
+---
+
+## 3. Fluxo de dados
+
+```text
+assets/* ──(gerar_galeria.py)──► assets/js/galeria.js  ─┐
+                                                        ├─► app.js ─► DOM
+config.js ──────────────────────────────────────────────┘
+```
+
+**Por que um arquivo gerado?** Uma página aberta via `file://` (ou servida estaticamente) não consegue listar diretórios. O gerador "congela" o conteúdo das pastas em `window.GALERIA`:
+
+```js
+window.GALERIA = {
+  "fotos":  ["01.jpg", "02-cerimonia/03.jpg", ...],   // relativos a assets/fotos/
+  "videos": ["entrada.mp4", ...],                     // relativos a assets/video/
+  "musica": "trilha.mp3" | null,                       // relativo a assets/musica/
+  "capa":   "capa.jpg"   | null                        // relativo a assets/capa/
+};
+```
+
+Os caminhos são codificados por segmento com `encodeURIComponent`, então acentos e espaços em **arquivos** funcionam. Mesmo assim, prefira nomes sem acento em **pastas**.
+
+**Modo demonstração:** se `fotos` e `videos` estiverem vazios e `CONFIG.mostrarDemo !== false`, o `app.js` usa imagens do Unsplash e vídeos de amostra do Google (`DEMO` em `app.js`, seção 2).
+
+---
+
+## 4. Configuração (`config.js`)
+
+```js
+window.CONFIG = {
+  noivos: { nome1: "Duda", nome2: "Mateus" },
+  data: "18 de novembro de 2026",
+
+  textos: {
+    apresenta, capaFrase, dedicatoria,          // capa e página de rosto
+    botaoAbrir, botaoVoltar, botaoSeguir,       // controles
+    dicaMusica,                                 // "" esconde
+    cartaTitulo, assinatura,                    // última página
+    botaoRever, botaoCompartilhar
+  },
+
+  mensagem: ["parágrafo 1", "parágrafo 2"],     // última página
+
+  album: {
+    videoACada: 4,                              // 1 vídeo a cada N fotos (0 = vídeos no final)
+    modelos: ["trio","solo","duo","quad","trio","duo"], // ciclo de layouts
+    folhasAoAbrir: 6                            // folhas na animação de abertura (0–12)
+  },
+
+  musica: { volume: 0.55, usarTrilhaGerada: true },
+  sons:   { virarPagina: true },
+  mostrarDemo: true
+};
+```
+
+Todo texto inserido no DOM passa por `esc()` (escape de HTML), então não há risco de quebrar a página com `<`, `&` ou aspas nos textos.
+
+---
+
+## 5. Gerador da galeria (`gerar_galeria.py`)
+
+| Pasta | Busca | Resultado |
+|---|---|---|
+| `assets/fotos` | recursiva | lista em **ordem natural** (`foto2` antes de `foto10`) |
+| `assets/video` | recursiva | lista em ordem natural |
+| `assets/musica` | só o nível da pasta | primeiro arquivo (avisa se houver mais) |
+| `assets/capa` | só o nível da pasta | primeiro arquivo (avisa se houver mais) |
+
+- Ignora arquivos e pastas que começam com `.`.
+- Extensões comparadas em minúsculas (`.JPG` é aceito).
+- Escreve UTF-8 com cabeçalho de data/hora e imprime um resumo (quantidades, avisos).
+- A ordem das fotos é a ordem do álbum: **numere os arquivos** (`01.jpg`, `02.jpg`…) ou use subpastas numeradas (`01-preparativos/`, `02-cerimonia/`).
+
+---
+
+## 6. Montagem das páginas
+
+### 6.1 Intercalação de vídeos (`app.js`, seção 3)
+
+```text
+fotos  F1 F2 F3 F4 F5 F6 F7 F8 F9
+vídeos V1 V2 V3          (videoACada = 4)
+items  F1 F2 F3 F4 V1 F5 F6 F7 F8 V2 F9 V3   ← vídeos que sobram vão para o fim
+```
+
+### 6.2 Paginação
+
+`items` é cortado em páginas seguindo `album.modelos` em ciclo:
+
+| Modelo | Itens | Grid CSS |
+|---|---|---|
+| `solo` | 1 | 1 linha |
+| `duo` | 2 | 2 linhas |
+| `trio` | 3 | 2×2, o 1º ocupa a linha de cima inteira |
+| `quad` | 4 | 2×2 |
+
+Se sobrarem menos itens que o modelo pede, a última página usa o modelo do tamanho certo.
+
+### 6.3 Sequência e páginas duplas
+
+```text
+seq = [ rosto, P1, P2, …, Pn, (vazia?), fim ]     // tamanho sempre par
+página dupla k (k ≥ 1):  esquerda = seq[2k-2]   direita = seq[2k-1]
+k = 0 → álbum fechado (só a capa, no slot da direita)
+S = seq.length / 2 → total de páginas duplas
+```
+
+Índices **pares** são páginas da esquerda (`.pg.l`) e **ímpares**, da direita (`.pg.r`). Isso define a sombra da lombada e a posição do número da página.
+
+### 6.4 Elementos especiais
+
+| Elemento | Classe | Onde aparece |
+|---|---|---|
+| Capa | `.pg.r.cover` | slot direito com `k = 0`; frente da folha rígida |
+| Dentro da capa | `.pg.l.endp` | verso da capa durante a abertura |
+| Página de rosto | `.fp` em `seq[0]` | esquerda da 1ª página dupla |
+| Mensagem final | `.end-in` em `seq[last]` | direita da última página dupla |
+
+Cada página é `div.pg > div.clip > conteúdo`. O `.clip` faz o recorte e carrega a sombra da lombada (`:after`). O `.pg` fica `overflow: visible` nos slots para mostrar as bordas das folhas (`box-shadow` em camadas).
+
+---
+
+## 7. Motor de virada de página
+
+Esse é o núcleo do efeito (`app.js`, seção 5, função `Flip`).
+
+### 7.1 Ideia
+
+Uma folha é dividida em **N tiras verticais encadeadas** (padrão 14; 1 para a capa rígida). Cada tira é filha da anterior e gira em `rotateY` **em torno da borda esquerda**. Como as rotações se acumulam, pequenas diferenças de ângulo entre tiras vizinhas produzem a **curva do papel**.
+
+```text
+.flip  (perspective, preserve-3d, origem na lombada)
+ └─ .st[0]  rotateY(-R0)
+     ├─ .sf.f  frente: recorte [0, w) da página da frente
+     ├─ .sf.b  verso:  recorte espelhado da página de trás (rotateY 180°)
+     └─ .st[1]  left: w; rotateY(-(R1-R0))
+         └─ … até .st[N-1]
+```
+
+### 7.2 Conteúdo das faces
+
+Cada face recebe um **clone** da página inteira (`snapshot()`), deslocado com `left` negativo para mostrar só a fatia da tira:
+
+```text
+frente da tira i:  left = -i·w
+verso  da tira i:  left = -(W - (i+1)·w - ov)     // ov = sobreposição de 0,9 px contra frestas
+```
+
+No clone, cada `<video>` é trocado por um `<canvas>` com o quadro atual (`drawImage`). Desenhar em canvas funciona até com vídeo de outra origem: o canvas fica "tainted", mas é só exibido, nunca lido. Os atributos `data-act` são removidos para os botões clonados não responderem.
+
+### 7.3 Curva
+
+Para o ângulo da lombada `R ∈ [0°, 180°]` e `t = R / 180`:
+
+```text
+d   = BEND · sin(2π·t)            // BEND = 42°; positivo no início, negativo no fim
+u_i = i / (N-1)                   // 0 na lombada, 1 na borda livre
+R_i = clamp(R + d · u_i^1.25, 0, 180)
+```
+
+- **Início** (`d > 0`): a borda livre vai **à frente**, como quando se levanta a folha pelo canto.
+- **Fim** (`d < 0`): a borda **fica para trás** e a folha "deita" por último.
+- Voltando (`R` de 180 para 0) a mesma fórmula inverte o comportamento sozinha.
+
+### 7.4 Luz
+
+Cada face recebe um gradiente de sombra entre os ângulos das bordas da tira, o que evita faixas visíveis:
+
+```text
+frente: sombra = 0.5·(1 − cos R_i)    (escurece ao girar para longe da tela)
+verso:  sombra = 0.5·(1 + cos R_i)    (clareia ao deitar do outro lado)
+```
+
+### 7.5 Sombra projetada
+
+A posição projetada da borda livre é `xp = Σ w·cos(R_i)`, relativa à lombada. Um gradiente é desenhado no `.shd` do slot por baixo:
+
+- `xp ≥ 0`: no slot direito, começando em `xp`.
+- `xp < 0`: no slot esquerdo, terminando em `W + xp`.
+
+A intensidade é `0.42·sin R` e a largura cresce com `sin R`.
+
+### 7.6 API interna
+
+```js
+const f = Flip(frontEl, backEl, {
+  rigid: false,      // true = 1 tira, sem curva (capa)
+  n: 14,             // número de tiras
+  start: 0,          // ângulo inicial (0 = deitada à direita, 180 = à esquerda)
+  order: null,       // ordem para z-index dinâmico em viradas simultâneas (abertura)
+  noShadow: false,   // não projeta sombra nos slots
+  bendScale: 1       // multiplica BEND
+});
+f.set(R);                         // posiciona (usado no arraste)
+f.animate(to, ms, done, easing);  // anima até "to" (easeInOutCubic por padrão)
+f.remove();
+```
+
+**Z-index em viradas simultâneas:** do lado direito (`R < 90`) a folha que começou antes fica por cima (`50 − order`); do lado esquerdo (`R ≥ 90`) a que começou depois fica por cima (`50 + order`).
+
+---
+
+## 8. Navegação e interação
+
+### 8.1 Estado
+
+```js
+let k = 0;       // página dupla atual (0 = fechado)
+let busy = false;// trava entradas durante animações
+```
+
+### 8.2 Virada para frente (k → k+1)
+
+```text
+início: Flip(frente = seq[2k-1], verso = seq[2k])
+        slot direito ← seq[2k+1]          (o que aparece por baixo)
+fim:    slot esquerdo ← seq[2k]; k++; remove a folha
+```
+
+### 8.3 Virada para trás (k → k−1, k ≥ 2)
+
+```text
+início: Flip(frente = seq[2k-3], verso = seq[2k-2], start = 180)
+        slot esquerdo ← seq[2k-4]
+fim:    slot direito ← seq[2k-3]; k--; remove a folha
+```
+
+Se um arraste for **cancelado**, o slot volta ao conteúdo original (`endForward/endBack(f, false)`).
+
+### 8.4 Abertura (`openAlbum`)
+
+1. Inicia a música e adiciona `body.is-open`. O livro sai de `.closed` (que o desloca `-pw/2` para centralizar a capa).
+2. A capa vira como folha **rígida** em 1500 ms. O verso é "dentro da capa" (ou a página de rosto, se `folhasAoAbrir = 0`).
+3. O slot direito mostra uma folha em branco.
+4. A partir de 380 ms saem `folhasAoAbrir` folhas, uma a cada 115 ms, durando 1050 ms cada (frente em branco, verso = página de rosto). Quando a última sai, o slot direito passa a mostrar a página 1.
+5. Ao terminar, o slot esquerdo recebe a página de rosto, as folhas são removidas e `k = 1`. Como a última folha deitada já mostrava a página de rosto, a troca não aparece.
+
+### 8.5 Fechamento (`closeAlbum`)
+
+Capa rígida de 180° para 0° (verso = página de rosto). Aos 450 ms o livro volta a `.closed`. No fim, `k = 0`.
+
+### 8.6 Entradas
+
+| Entrada | Ação |
+|---|---|
+| Botões Seguir / Voltar | `next()` / `prev()` |
+| Clique na metade direita / esquerda do livro | `next()` / `prev()` |
+| Arrastar (mouse, toque ou caneta) | a folha segue o ponteiro: `R = acos((x − lombada) / W)` |
+| Soltar o arraste | completa se `R > 70°` (frente) ou `R < 110°` (trás), ou se a velocidade for maior que 0,35 px/ms; senão cancela |
+| ← / → | voltar / seguir (→ também abre) |
+| Enter / Espaço com o álbum fechado | abrir |
+| Clique na capa | abrir |
+| `[data-act=replay]` / `[data-act=share]` | voltar ao início / compartilhar |
+
+O arraste só começa após 8 px de movimento. Abaixo disso, conta como clique. O `.book` usa `touch-action: none` para o navegador não rolar a página durante o gesto.
+
+**Rever álbum:** viradas para trás em sequência, com duração `clamp(2600 / (k−1), 300, 700)` ms cada.
+
+---
+
+## 9. Vídeos, carregamento e desempenho
+
+- **Cache de páginas:** `makePage(i)` cria a página uma vez (`Map`) e a reutiliza.
+- **Pré-carga:** depois de cada virada, `preload()` cria as páginas de `2k−6` a `2k+5`. As imagens começam a baixar ao receber `src`, mesmo fora do DOM.
+- **Vídeos:** `muted`, `loop`, `playsinline`, `preload="auto"`, `src` com `#t=0.1` para já mostrar um quadro. `updateVideos()` toca só os vídeos que estão nos slots visíveis e pausa os demais.
+- **Custo de uma virada:** 2 × N clones da página (frente e verso por tira), criados no início e descartados no fim. Com N = 14 e páginas de até 4 fotos, roda fluido em desktop e em celulares recentes. Se precisar aliviar, reduza `n` (seção 15).
+- **Renderização:** só `transform` e `background` mudam por quadro, via `requestAnimationFrame`, sem reflow de layout.
+
+---
+
+## 10. Áudio
+
+- **Música (`Music`):** se houver arquivo em `assets/musica`, usa `<audio>` em loop com fade-in até `CONFIG.musica.volume`. Sem arquivo, e com `usarTrilhaGerada: true`, gera uma trilha ambiente com a **Web Audio API**: progressão Cmaj7 · Am7 · Fmaj7 · G6 a cada 8 s (osciladores seno e triângulo com filtro passa-baixa), notas soltas de uma escala pentatônica e reverb por convolução com ruído decaindo.
+- **Som de papel (`Swish`):** ruído branco com envelope e filtro passa-banda varrendo de 1,4 para 3,6 kHz. Respeita o botão de música e `sons.virarPagina`.
+- **Autoplay:** os navegadores exigem um gesto do usuário, por isso tudo começa no clique de abrir.
+- **Aba oculta:** `visibilitychange` suspende o `AudioContext` e pausa o `<audio>`.
+
+---
+
+## 11. Estilo (`style.css`)
+
+| Variável / regra | Função |
+|---|---|
+| `--paper`, `--cover` | cor do papel e da capa |
+| `--ratio` | altura ÷ largura da página (1.3333; 1.55 em telas retrato) |
+| `--pw`, `--ph` | largura e altura da página, calculadas em `.book` a partir da viewport |
+| `--noise`, `--leather` | texturas SVG (`feTurbulence`) embutidas como data URI |
+| `.book.closed` | `translateX(-pw/2)`, centraliza a capa |
+| `.board` | capa dura atrás das páginas, com sombra no "chão" |
+| `.pg.r .clip:after` / `.pg.l .clip:after` | sombra e brilho da lombada |
+| `.slot.r .pg` / `.slot.l .pg` | bordas das folhas empilhadas (`box-shadow` em camadas) |
+| `.flip`, `.st`, `.sf`, `.lit` | estrutura 3D da folha virando |
+| `.l-solo/.l-duo/.l-trio/.l-quad` | grids das páginas |
+| `.ph`, `.tape` | moldura branca, leve rotação e fita adesiva |
+
+Todos os tamanhos internos usam `calc(var(--pw) * …)`, então o álbum escala de forma proporcional em qualquer tela. `prefers-reduced-motion` desliga as animações decorativas (flutuação, brilho).
+
+---
+
+## 12. Publicação no GitHub Pages
+
+```bash
+python gerar_galeria.py            # sempre antes de commitar mídia nova
+git add -A
+git commit -m "Atualiza fotos do álbum"
+git push
+```
+
+No GitHub: **Settings → Pages → Branch `main` / pasta `/ (root)`**. O site fica em `https://<usuario>.github.io/<repositorio>/`.
+
+- `assets/js/galeria.js` **precisa** ir no commit. Sem ele o álbum fica vazio (ou em modo demonstração).
+- O GitHub Pages diferencia maiúsculas de minúsculas: `Foto.JPG` ≠ `foto.jpg`. O gerador grava o nome exato, então não renomeie arquivos depois de gerar.
+- Limites do GitHub: até 100 MB por arquivo e repositório recomendado abaixo de 1 GB. Para muitos vídeos, considere Git LFS ou hospedar os vídeos fora.
+- Depois do push, a publicação leva cerca de 1 minuto. Use `Ctrl+F5` para não ver a versão em cache.
+
+---
+
+## 13. Recomendações de mídia
+
+| Tipo | Formato | Recomendação |
+|---|---|---|
+| Fotos | JPG/WebP | lado maior de 1600 px, de 200 a 400 KB |
+| Vídeos | MP4 H.264, sem áudio | 5 a 20 s, 720p a 1080p, até cerca de 8 MB |
+| Música | MP3/M4A | 128 a 192 kbps, até cerca de 5 MB |
+
+Exemplos com ffmpeg:
+
+```bash
+# vídeo leve, sem áudio, com faststart (começa a tocar antes de baixar tudo)
+ffmpeg -i entrada.mov -an -vf "scale=-2:1080" -c:v libx264 -crf 24 -preset veryfast -movflags +faststart saida.mp4
+
+# foto redimensionada
+ffmpeg -i foto.jpg -vf "scale='min(1600,iw)':-2" -q:v 3 foto_web.jpg
+```
+
+---
+
+## 14. Solução de problemas
+
+| Sintoma | Causa provável | Solução |
+|---|---|---|
+| Aparecem fotos de exemplo | `galeria.js` vazio ou desatualizado | rode o gerador e faça commit do `galeria.js` |
+| Funciona no PC e não no site | maiúsculas/minúsculas no nome ou arquivo fora do commit | confira o nome exato e o `git status` |
+| Página em branco | erro de sintaxe no `config.js` (aspa ou vírgula) | abra o console (F12) e veja a linha |
+| Vídeo não toca | codec não suportado (HEVC/ProRes) | converta para H.264 (seção 13) |
+| Vídeo "congela" ao virar | comportamento esperado | a folha usa um quadro do vídeo; ele volta a tocar quando a página assenta |
+| Sem música | nenhum clique ainda, ou botão de música desligado | clique em Abrir Álbum e confira o botão no canto |
+| Viradas travando no celular | muitas tiras ou fotos pesadas | reduza `n` (seção 15) e o tamanho das fotos |
+| Folha passa da borda de cima na abertura | perspectiva forte em telas baixas | aumente o multiplicador de `perspective` (seção 15) |
+
+---
+
+## 15. Ajustes finos e pontos de extensão
+
+Todos em `assets/js/app.js`:
+
+| Onde | Valor atual | Efeito |
+|---|---|---|
+| `const BEND` | `42` | quanto o papel curva; 0 deixa a folha rígida |
+| `opt.n \|\| 14` em `Flip` | `14` | tiras por folha; mais tiras = curva mais suave e mais custo |
+| `perspective(W * 4.4)` em `Flip` | `4.4` | maior = perspectiva mais suave |
+| `const DUR` | `1000` ms | duração de cada virada |
+| `start`, `gap`, `dur` em `openAlbum` | `380 / 115 / 1050` ms | ritmo das folhas na abertura |
+| `cover.animate(180, 1500)` | `1500` ms | duração da abertura da capa |
+| `R > 70` / `R < 110` e `0.35` em `endDrag` | | limites para completar um arraste |
+| `preload()` | `2k−6 … 2k+5` | quantas páginas carregar adiante e atrás |
+
+**Ideias de extensão:**
+- **Modo página única no celular em pé:** trocar `seq` para uma página por vez quando `innerWidth < innerHeight`.
+- **Miniaturas:** uma barra de miniaturas chamando viradas em sequência até a página escolhida (como em `replay()`).
+- **Tela cheia:** `book.requestFullscreen()` num botão extra.
+- **Deep link:** gravar `k` em `location.hash` em `settle()` e ler no carregamento.
