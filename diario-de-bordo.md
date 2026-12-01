@@ -1,5 +1,11 @@
 # Diário de bordo
 
+## 2026-12-01 12:00 — Galeria03: visual novo da aba "Nossas fotos" (V1)
+- **O que mudou:** `Trabalhos/Galeria03/index.html`, `assets/js/app.js` e `assets/css/style.css`. Capa de cinema com zoom lento (Ken Burns) e título grande; fotos agrupadas em capítulos (um por subpasta de `assets/fotos`; no modo demonstração: Cerimônia, Festa e Detalhes) com atalhos no topo; arranjo editorial (foto grande, pares e trios); fotos surgem suavemente ao rolar a página, com reserva que mostra tudo o que já está na tela; botão "Baixar" e contador "N / M" no visualizador; textura leve de grão de filme.
+- **Por quê:** o Mateus achou a galeria "muito simples, sem graça". Ideias tiradas de Pixieset, Pic-Time e ShootProof.
+- **Como verificar:** `node --check app.js` ok. No Chrome headless: 3 capítulos, 16 itens, atalhos presentes, sem rolagem lateral. Capturas em 1280px e 500px mostram a foto grande e os pares no desktop e uma coluna no celular.
+- **Pendências:** V2 (mural polaroid e modo telão na aba da galera). No headless, algumas fotos de exemplo ainda estavam baixando na hora da captura; falta conferir num navegador de verdade. Push fica com o Mateus.
+
 ## 2026-12-01 11:15 — Galeria03: Modo Duda com botão Apagar
 - **O que mudou:** `Trabalhos/Galeria03/servidor/apagar-worker.js` (função do Cloudflare Workers que guarda a chave do Cloudinary e apaga a foto após conferir a senha); `config.js` ganhou `moderacao.endereco`; `app.js` e `style.css` ganharam o "Modo Duda" (abrir a galeria com `?duda`, digitar a senha, botão Apagar em cada foto da galera); manual seção 8(c).
 - **Por quê:** o Mateus escolheu a opção B: apagar pela própria galeria, sem expor a chave secreta no site público.

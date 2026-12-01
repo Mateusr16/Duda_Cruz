@@ -28,7 +28,8 @@
     <h1 class="titulo" id="titulo"></h1>
     <p class="subtitulo" id="subtitulo"></p>
     <p class="data" id="data"></p>
-    <button type="button" class="btn btn-ver" id="verFotos">Ver fotos ↓</button>
+    <p class="capa-contagem" id="contagem" hidden></p>
+    <button type="button" class="btn btn-ver" id="verFotos"><span>Ver fotos</span> <span class="seta" aria-hidden="true">↓</span></button>
   </div>
 </header>
 
@@ -42,8 +43,9 @@
 
   <!-- ABA 1: fotos e vídeos da Duda -->
   <section class="painel" id="painelDuda" role="tabpanel" aria-labelledby="tabDuda">
+    <nav class="chips" id="navCapitulos" aria-label="Capítulos" hidden></nav>
     <p class="faixa-demo" id="demoDuda" hidden>Modo demonstração: as fotos aqui são exemplos da internet. Para usar as suas, coloque-as em assets/fotos e dê duplo clique em atualizar-galeria.bat.</p>
-    <div class="grade" id="gradeDuda"></div>
+    <div class="capitulos" id="gradeDuda"></div>
     <p class="vazio" id="vazioDuda" hidden></p>
   </section>
 
@@ -77,6 +79,8 @@
 <!-- VISUALIZADOR em tela cheia (foto ou vídeo). Abre ao clicar em um item. -->
 <dialog class="visualizador" id="visualizador" aria-label="Visualizador de fotos e vídeos">
   <div class="v-palco" id="vPalco"></div>
+  <p class="v-contador" id="vContador" hidden></p>
+  <a class="v-baixar" id="vBaixar" href="#" hidden>Baixar</a>
   <button type="button" class="v-fechar" id="vFechar" aria-label="Fechar">×</button>
   <button type="button" class="v-nav v-ant" id="vAnt" aria-label="Foto anterior">‹</button>
   <button type="button" class="v-nav v-prox" id="vProx" aria-label="Próxima foto">›</button>

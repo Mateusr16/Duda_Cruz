@@ -67,22 +67,44 @@ $("data").textContent = E.data || "";
 $("data").hidden = !E.data;
 $("assinatura").textContent = T.assinatura || "";
 
-// listas da aba "Nossas fotos" (Duda)
+// listas da aba "Nossas fotos" (Duda), agrupadas em capítulos pela primeira subpasta
+const pastaDe = p => { const s = String(p).replace(/\\/g, "/").split("/"); return s.length > 1 ? s[0] : ""; };
+const nomeBonito = p => { const s = String(p || "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : ""; };
 const fotosLocais = (G.fotos || []).map((f, i) => ({
-  tipo: "foto", src: PASTA.fotos + enc(f), full: PASTA.fotos + enc(f), alt: `Foto ${i + 1} do evento`, legenda: ""
+  tipo: "foto", src: PASTA.fotos + enc(f), full: PASTA.fotos + enc(f), alt: `Foto ${i + 1} do evento`, legenda: "", local: true, pasta: pastaDe(f)
 }));
 const videosLocais = (G.videos || []).map((v, i) => ({
-  tipo: "video", src: PASTA.video + enc(v), full: PASTA.video + enc(v), alt: `Vídeo ${i + 1} do evento`, legenda: ""
+  tipo: "video", src: PASTA.video + enc(v), full: PASTA.video + enc(v), alt: `Vídeo ${i + 1} do evento`, legenda: "", local: true
 }));
 const usaDemoDuda = !fotosLocais.length && !videosLocais.length && DEMO_ON;
-const listaDuda = usaDemoDuda
-  ? DEMO_FOTOS.map((id, i) => ({ tipo: "foto", src: unsplash(id, 900), full: unsplash(id, 1800), alt: `Foto de exemplo ${i + 1}`, legenda: "" }))
-  : [...fotosLocais, ...videosLocais];
+const DEMO_CAPS = [["Cerimônia", 0, 6], ["Festa", 6, 11], ["Detalhes", 11, 16]];   // os exemplos divididos em 3 capítulos
+const capitulosDuda = [];   // [{ titulo, itens }] na ordem em que aparecem
+if (usaDemoDuda) {
+  DEMO_CAPS.forEach(([titulo, a, b]) => capitulosDuda.push({
+    titulo, itens: DEMO_FOTOS.slice(a, b).map((id, k) => ({ tipo: "foto", src: unsplash(id, 900), full: unsplash(id, 1800), alt: `Foto de exemplo ${a + k + 1}`, legenda: "" }))
+  }));
+} else {
+  const porPasta = new Map();
+  for (const it of fotosLocais) {
+    if (!porPasta.has(it.pasta)) { const cap = { titulo: nomeBonito(it.pasta), itens: [] }; porPasta.set(it.pasta, cap); capitulosDuda.push(cap); }
+    porPasta.get(it.pasta).itens.push(it);
+  }
+  if (videosLocais.length) capitulosDuda.push({ titulo: "Filme", itens: videosLocais });
+}
+const listaDuda = capitulosDuda.flatMap(c => c.itens);
 
 // capa: assets/capa, senão a primeira foto, senão um exemplo (se a demonstração estiver ligada)
 const capaSrc = G.capa ? PASTA.capa + enc(G.capa)
   : (fotosLocais.length ? fotosLocais[0].src : (DEMO_ON ? unsplash(DEMO_CAPA, 1600) : null));
 if (capaSrc) { const img = $("capaFoto"); img.src = capaSrc; img.hidden = false; }
+
+// contagem na capa: o texto vai sempre, mas só aparece com fotos de verdade (nos exemplos fica escondido)
+{
+  const nF = listaDuda.filter(x => x.tipo === "foto").length, nV = listaDuda.length - nF;
+  const pl = (n, um, muitos) => `${n} ${n === 1 ? um : muitos}`;
+  $("contagem").textContent = `${pl(nF, "foto", "fotos")} · ${pl(nV, "vídeo", "vídeos")}`;
+  $("contagem").hidden = !listaDuda.length || usaDemoDuda;
+}
 
 $("verFotos").addEventListener("click", () => {
   window.scrollTo({ top: $("conteudo").offsetTop, behavior: reduz ? "auto" : "smooth" });
@@ -124,17 +146,96 @@ $("abas").addEventListener("keydown", e => {
 addEventListener("hashchange", () => ativar(nomeDoHash()));
 
 /* ---------- 5. Aba "Nossas fotos" (Duda) ---------- */
-function desenhaDuda() {
-  $("gradeDuda").innerHTML = listaDuda.map((it, i) => it.tipo === "video"
-    ? `<button type="button" class="item video" data-i="${i}" aria-label="Abrir vídeo ${i + 1}">` +
+// revelar ao rolar: só sem "movimento reduzido" e com IntersectionObserver
+const REVELA = !reduz && "IntersectionObserver" in window;
+let revelador = null;
+
+function itemDuda(it, gi, j) {
+  const atraso = REVELA ? ` style="transition-delay:${(j % 3) * 90}ms"` : "";
+  if (it.tipo === "video") {
+    return `<button type="button" class="ed-item ed-video" data-i="${gi}" aria-label="Abrir vídeo ${gi + 1}"${atraso}>` +
       `<video src="${esc(it.src)}#t=0.1" muted playsinline preload="metadata" disablepictureinpicture></video>` +
-      `<span class="play" aria-hidden="true"></span></button>`
-    : `<button type="button" class="item" data-i="${i}">` +
-      `<img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy" decoding="async"></button>`
-  ).join("");
+      `<span class="play" aria-hidden="true"></span></button>`;
+  }
+  return `<button type="button" class="ed-item" data-i="${gi}"${atraso}>` +
+    `<img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy" decoding="async"></button>`;
+}
+
+// padrão editorial que se repete: 1 larga · 2 lado a lado · 1 larga + 1 alta · 3 lado a lado
+const PADRAO = [["a", 1], ["b", 2], ["c", 2], ["d", 3]];
+const LAYOUT_SOBRA = { 1: "a", 2: "b", 3: "d" };   // sobra no fim do capítulo usa o layout mais simples
+
+function desenhaDuda() {
+  let html = "", base = 0, passo = 0;
+  capitulosDuda.forEach((cap, ci) => {
+    const num = String(ci + 1).padStart(2, "0");
+    const id = `cap-${ci + 1}`;
+    const tit = cap.titulo ? `<h2 class="cap-titulo" id="${id}-t">${esc(cap.titulo)}</h2>` : "";
+    html += `<section class="capitulo" id="${id}"${cap.titulo ? ` aria-labelledby="${id}-t"` : ` aria-label="Capítulo ${num}"`}>` +
+      `<header class="cap-cab"><span class="cap-num">${num}</span>${tit}</header><div class="cap-blocos">`;
+    const itens = cap.itens;
+    for (let p = 0; p < itens.length; ) {
+      const [letra, tam] = PADRAO[passo % PADRAO.length];
+      const pedaco = itens.slice(p, p + tam);
+      const tipo = pedaco.length < tam ? LAYOUT_SOBRA[pedaco.length] : letra;
+      html += `<div class="bloco bloco-${tipo}" data-n="${pedaco.length}">` +
+        pedaco.map((it, j) => itemDuda(it, base + p + j, j)).join("") + `</div>`;
+      p += pedaco.length;
+      passo++;
+    }
+    html += `</div></section>`;
+    base += itens.length;
+  });
+  $("gradeDuda").innerHTML = html;
   $("demoDuda").hidden = !usaDemoDuda;
   mostraVazio("vazioDuda", listaDuda.length ? "" : "As fotos aparecerão aqui em breve.");
+  desenhaCapitulos();
+  revelaItens();
 }
+
+// barra de capítulos (chips): só com 2 ou mais capítulos
+function desenhaCapitulos() {
+  const nav = $("navCapitulos");
+  nav.innerHTML = capitulosDuda.length < 2 ? "" :
+    capitulosDuda.map((c, ci) => `<button type="button" class="chip" data-cap="cap-${ci + 1}">${esc(c.titulo || "Capítulo " + (ci + 1))}</button>`).join("");
+  nav.hidden = capitulosDuda.length < 2;
+}
+$("navCapitulos").addEventListener("click", e => {
+  const b = e.target.closest("[data-cap]");
+  const alvo = b && $(b.dataset.cap);
+  if (alvo) alvo.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
+});
+
+// cada foto entra com fade + subida ao aparecer na tela
+function revelaItens() {
+  if (!REVELA) return;
+  $("gradeDuda").classList.add("ed-pronto");
+  if (!revelador) {
+    revelador = new IntersectionObserver(ents => {
+      for (const en of ents) {
+        if (en.isIntersecting) { en.target.classList.add("visivel"); revelador.unobserve(en.target); }
+      }
+    }, { rootMargin: "0px 0px -6% 0px" });
+  }
+  $("gradeDuda").querySelectorAll(".ed-item").forEach(el => revelador.observe(el));
+  revelaVisiveis();
+}
+// garantia: se o observador não disparar (alguns navegadores/visualizações embutidas),
+// revela pela posição na tela a cada rolagem, para nenhuma foto ficar invisível
+function revelaVisiveis() {
+  const limite = window.innerHeight * 1.1;
+  $("gradeDuda").querySelectorAll(".ed-item:not(.visivel)").forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < limite && r.bottom > 0) el.classList.add("visivel");
+  });
+}
+let revelaAgendado = false;
+window.addEventListener("scroll", () => {
+  if (!REVELA || revelaAgendado) return;
+  revelaAgendado = true;
+  setTimeout(() => { revelaAgendado = false; revelaVisiveis(); }, 60);
+}, { passive: true });
+window.addEventListener("resize", () => { if (REVELA) revelaVisiveis(); });
 $("gradeDuda").addEventListener("click", e => {
   const b = e.target.closest("[data-i]");
   if (b) abrirVisualizador(listaDuda, Number(b.dataset.i), b);
@@ -471,7 +572,15 @@ function mostrarItem(i) {
     el.alt = it.alt || "";
   }
   palco.appendChild(el);
-  legenda.textContent = [it.legenda, n > 1 ? `${vIdx + 1} de ${n}` : ""].filter(Boolean).join(" · ");
+  legenda.textContent = it.legenda || "";
+  const cont = $("vContador");
+  cont.textContent = n > 1 ? `${vIdx + 1} / ${n}` : "";
+  cont.hidden = n < 2;
+  // Baixar: arquivo local vai direto para download; foto remota (exemplo ou convidados) abre em nova aba
+  const bx = $("vBaixar");
+  bx.href = it.full || it.src;
+  if (it.local) { bx.setAttribute("download", ""); bx.removeAttribute("target"); bx.removeAttribute("rel"); bx.removeAttribute("title"); }
+  else { bx.removeAttribute("download"); bx.target = "_blank"; bx.rel = "noopener"; bx.title = "Abre em nova aba"; }
   $("vAnt").hidden = n < 2;
   $("vProx").hidden = n < 2;
 }

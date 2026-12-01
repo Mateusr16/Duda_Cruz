@@ -46,7 +46,14 @@ Etapas:
 3. Manual, LEIA-ME e entrada no portfólio. Pronto: manual cita só campos que existem; cartão Galeria 03 aparece em `modelos.html`.
 4. Teste real de envio: depende do Mateus criar a conta Cloudinary e passar cloud name + upload preset.
 
+## Tarefa atual — Visual da Galeria03 (pedido: "muito simples, sem graça")
+Referências lidas (Pixieset, Pic-Time, ShootProof): primeira impressão imersiva, galeria editorial, separação por momentos, download, vídeo com o mesmo cuidado.
+- V1. Aba Duda: capa cinematográfica (Ken Burns, título grande, contagem), capítulos por subpasta de assets/fotos, layout editorial (grande/pares/trio), surgimento ao rolar, botão baixar no visualizador. Pronto: Chrome headless sem erro, capítulos visíveis em demo, captura aprovada.
+- V2. Aba galera: mural polaroid com contador e destaque de novas, modo telão em tela cheia com atualização ao vivo. Pronto: idem.
+- Cloudflare: o "acesso" dado pelo Mateus não aparece nesta sessão (sem conector nem wrangler). Worker será colado pelo painel.
+
 ## Feito
+- 01/12/2026 — V1 visual da aba Duda pronto e commitado (capa cinema, capítulos, editorial, surgir ao rolar, baixar). Falta V2 e o Worker no Cloudflare.
 - 01/12/2026 — Galeria03 etapas 1 a 3 prontas (núcleo, convidados.html, manual/LEIA-ME, cartão no portfólio). Etapa 4 (teste real de envio) aguarda o Mateus criar a conta Cloudinary e preencher cloudName + uploadPreset no config.js.
 - 01/12/2026 — E: `Portfolio_duda/manual.html` (11 seções) e `LEIA-ME.txt` criados; link "Manual do portfólio" no rodapé do index. Campos citados conferidos com grep; captura do Chrome headless ok.
 - 01/12/2026 — D: `modelos.html` mostra só os trabalhos (Galeria01 e Galeria02) via `../Trabalhos/GaleriaXX/index.html`; sem manual nem duplicata. Captura no Chrome headless com as 2 prévias renderizadas. Para novos trabalhos: acrescentar um item em `js/modelos.js`.
