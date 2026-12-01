@@ -35,9 +35,9 @@ const PERFIL = {
   retrato: FOTOS.retrato,
   retratoDescricao: "Retrato de Maria Eduarda Cruz",
   contato: {
-    email: "contato@exemplo.com",
-    instagram: { usuario: "@seuusuario", link: "#contato" },
-    whatsapp: { numero: "(00) 00000-0000", link: "#contato" },
+    email: "", // deixe vazio para esconder o e-mail no site
+    instagram: { usuario: "@eduarda_cruz_social_media", link: "https://www.instagram.com/eduarda_cruz_social_media/" },
+    whatsapp: { numero: "(37) 98407-7078", link: "https://wa.me/5537984077078" },
   },
 };
 

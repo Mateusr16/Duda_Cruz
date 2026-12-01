@@ -1,0 +1,1 @@
+Coloque aqui fotos (ou vídeos) baixados do Instagram da Duda. Depois use o caminho no js/dados.js, ex.: fotos/instagram/post1.jpg

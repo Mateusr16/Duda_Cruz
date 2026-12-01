@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual do portfólio</title>
+<style>
+:root{--ink:#2a0a14;--bordo:#3d0c1c;--vinho:#5a1328;--creme:#f5eadf;--gold:#9a5a4a;--line:#e0cbbb;--code:#eadbcd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:820px;margin:auto;padding:48px 22px 90px}
+.voltar{font-size:15px;margin:0 0 28px}
+.voltar a{color:var(--vinho);text-decoration:none}.voltar a:hover{text-decoration:underline}
+h1{font:600 40px/1.15 Georgia,serif;margin:0 0 6px;color:var(--bordo)}
+h2{font:600 26px/1.2 Georgia,serif;margin:56px 0 12px;padding-top:14px;border-top:1px solid var(--line);color:var(--bordo)}
+h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:28px 0 6px}
+p{margin:8px 0}
+.lead{color:#6b4a52;font-size:18px}
+code,.k{background:var(--code);border-radius:5px;padding:1px 7px;font:14px Consolas,monospace}
+pre{background:var(--bordo);color:var(--creme);border-radius:10px;padding:18px 20px;overflow:auto;font:14px/1.6 Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.box{background:#fff;border:1px solid var(--line);border-left:4px solid var(--vinho);border-radius:8px;padding:14px 18px;margin:16px 0}
+.warn{border-left-color:#b26a3c}
+ol,ul{padding-left:22px}li{margin:5px 0}
+.toc a{color:var(--vinho);text-decoration:none}.toc a:hover{text-decoration:underline}
+</style>
+</head>
+<body><div class="wrap">
+
+<p class="voltar"><a href="index.html">← Voltar ao portfólio</a></p>
+
+<h1>Manual do portfólio</h1>
+<p class="lead">Como trocar textos, fotos, vídeos e trabalhos do seu site, sem mexer em código.</p>
+
+<p class="toc">
+<a href="#resumo">1. Resumo</a> ·
+<a href="#pastas">2. Mapa das pastas</a> ·
+<a href="#foto">3. Trocar a foto</a> ·
+<a href="#contatos">4. Contatos</a> ·
+<a href="#idade">5. Idade</a> ·
+<a href="#abertura">6. Abertura em story</a> ·
+<a href="#trabalhos">7. Trabalhos</a> ·
+<a href="#modelos">8. Galeria de modelos</a> ·
+<a href="#formatos">9. Tamanho e formato</a> ·
+<a href="#publicar">10. Publicar</a> ·
+<a href="#problemas">11. Problemas comuns</a>
+</p>
+
+<h2 id="resumo">1. Resumo em 4 linhas</h2>
+<ol>
+  <li>Quase tudo se muda no arquivo <code>js/dados.js</code>, aberto com o Bloco de Notas.</li>
+  <li>As fotos vão para a pasta <code>fotos/</code> e os vídeos para a pasta <code>videos/</code>.</li>
+  <li>Os modelos da página “Galeria” ficam em <code>js/modelos.js</code>.</li>
+  <li>Para conferir, dê duplo clique em <code>index.html</code> e atualize a página com <span class="k">F5</span>.</li>
+</ol>
+<div class="box warn"><b>Antes de tudo:</b> ao editar um arquivo, mantenha as aspas (<code>"</code>), as vírgulas (<code>,</code>), os colchetes (<code>[ ]</code>) e as chaves (<code>{ }</code>). Troque só o texto que está entre as aspas.</div>
+
+<h2 id="pastas">2. Mapa das pastas</h2>
+<pre>Portfolio_duda/
+├─ index.html            a página principal do portfólio (não precisa mexer)
+├─ modelos.html          a página “Galeria” (vitrine dos modelos de entrega)
+├─ manual.html           este manual
+├─ LEIA-ME.txt           resumo rápido, para abrir primeiro
+├─ css/
+│  └─ estilo.css         visual: cores, fontes e espaçamentos
+├─ js/
+│  ├─ dados.js           ★ textos, foto, contatos, abertura e trabalhos
+│  ├─ main.js            código que monta o site (não mexer)
+│  ├─ modelos.js         ★ lista dos modelos da página “Galeria”
+│  └─ galeria-modelos.js código que monta a página “Galeria” (não mexer)
+├─ fotos/
+│  ├─ Eu.jpg             foto de perfil atual
+│  └─ instagram/         ★ fotos dos trabalhos (ainda sem fotos)
+└─ videos/
+   └─ instagram/         ★ vídeos dos trabalhos (ainda sem vídeos)</pre>
+<p>★ = o que você usa no dia a dia. Os outros arquivos funcionam sozinhos; não precisa mexer neles. O arquivo <code>COLOQUE-AQUI.txt</code> dentro de cada pasta de mídia é só um aviso e pode ser apagado.</p>
+
+<h2 id="foto">3. Trocar a foto</h2>
+<ol>
+  <li>Coloque a nova foto dentro da pasta <code>fotos</code>. Exemplo: <code>fotos/retrato-novo.jpg</code>.</li>
+  <li>Abra o <code>js/dados.js</code> com o Bloco de Notas.</li>
+  <li>No começo do arquivo, dentro de <code>FOTOS</code>, procure a linha:</li>
+</ol>
+<pre>retrato: "fotos/Eu.jpg",</pre>
+<ol start="4">
+  <li>Troque só o caminho entre aspas. Exemplo: <code>retrato: "fotos/retrato-novo.jpg",</code></li>
+  <li>Se quiser, troque também a descrição logo abaixo, dentro de <code>PERFIL</code>:</li>
+</ol>
+<pre>retratoDescricao: "Retrato de Maria Eduarda Cruz",</pre>
+<p>A descrição é o texto que o site usa para quem não enxerga a imagem (leitores de tela). Escreva uma frase curta. Você não precisa mexer no campo <code>retrato</code> dentro de <code>PERFIL</code>: ele já aponta para a foto de <code>FOTOS</code>.</p>
+
+<h2 id="contatos">4. Contatos</h2>
+<p>Os contatos ficam em <code>PERFIL</code>, dentro de <code>contato</code>, no <code>js/dados.js</code>:</p>
+<pre>contato: {
+  email: "",
+  instagram: { usuario: "@seu_usuario", link: "https://www.instagram.com/seu_usuario/" },
+  whatsapp: { numero: "(DD) 9XXXX-XXXX", link: "https://wa.me/55DDDNUMERO" },
+},</pre>
+<table>
+<tr><th>Campo</th><th>O que colocar</th></tr>
+<tr><td><code>email</code></td><td>Seu e-mail entre aspas, por exemplo <code>"nome@exemplo.com"</code>. Se deixar as aspas <b>vazias</b> (<code>""</code>), o e-mail some do site.</td></tr>
+<tr><td><code>instagram</code></td><td><b>usuario</b> é o nome que aparece no site, com @. <b>link</b> é o endereço completo do perfil, começando com <code>https://</code>.</td></tr>
+<tr><td><code>whatsapp</code></td><td><b>numero</b> é como o número aparece no site, por exemplo <code>"(11) 91234-5678"</code>. <b>link</b> é <code>https://wa.me/</code> seguido de 55 (Brasil), do DDD e do número, <b>só com números</b>, sem espaço, parênteses ou traço.</td></tr>
+</table>
+<div class="box"><b>Exemplo do WhatsApp:</b> DDD 11 e número 91234-5678 ficam assim: <code>https://wa.me/5511912345678</code></div>
+
+<h2 id="idade">5. Idade</h2>
+<p>A idade não é digitada. O site calcula sozinho a partir da data de nascimento, que fica em <code>PERFIL</code>:</p>
+<pre>nascimento: "2006-12-24",</pre>
+<p>O formato é <b>ano-mês-dia</b>: quatro números, traço, dois números, traço, dois números, tudo entre aspas. Por exemplo, 24 de dezembro de 2006 fica <code>"2006-12-24"</code>. O site atualiza a idade sozinho a cada aniversário.</p>
+<div class="box warn"><b>Atenção:</b> a data fica escrita no arquivo <code>js/dados.js</code>, e esse arquivo faz parte do site publicado. Quem souber procurar consegue vê-la. Se você não quer mostrar a data de nascimento, fale com o Mateus antes de publicar.</div>
+
+<h2 id="abertura">6. Abertura em story</h2>
+<p>Quando a página abre, passam alguns quadros sozinhos, como um story. Eles ficam em <code>QUADROS_ABERTURA</code>, no <code>js/dados.js</code>:</p>
+<pre>const QUADROS_ABERTURA = [
+  { foto: "fotos/instagram/post1.jpg", descricao: "Descrição curta da imagem" },
+  { foto: "fotos/instagram/post2.jpg", descricao: "Descrição curta da imagem" },
+];</pre>
+<ul>
+  <li><b>foto</b>: o caminho do arquivo, entre aspas.</li>
+  <li><b>descricao</b>: frase curta que descreve a imagem. Ela não aparece na tela; serve para quem usa leitor de tela.</li>
+</ul>
+<p>Cada quadro fica na tela por cerca de 3,5 segundos. Para tirar um quadro, apague a linha inteira, do <code>{</code> até a vírgula no fim. Para acrescentar, copie uma linha, cole embaixo e troque a foto e a descrição. Mantenha pelo menos um quadro.</p>
+
+<h2 id="trabalhos">7. Adicionar ou trocar um trabalho</h2>
+<p>A seção <b>Trabalhos</b> do site é a lista <code>PROJETOS</code>, no <code>js/dados.js</code>. Cada bloco entre <code>{</code> e <code>}</code> vira um cartão. A ordem da lista é a ordem em que os cartões aparecem na tela.</p>
+<table>
+<tr><th>Campo</th><th>O que colocar</th></tr>
+<tr><td><code>titulo</code></td><td>Nome do trabalho. Aparece em destaque no cartão e no visualizador.</td></tr>
+<tr><td><code>cliente</code></td><td>Nome da marca ou do cliente. Aparece junto com o formato.</td></tr>
+<tr><td><code>categoria</code></td><td>Área do trabalho, por exemplo <code>"Videomaker"</code>. Aparece como selo no cartão e como botão de filtro.</td></tr>
+<tr><td><code>formato</code></td><td>Tipo de entrega, por exemplo <code>"Reels · 30 segundos"</code>.</td></tr>
+<tr><td><code>capa</code></td><td>Foto que aparece no cartão. Sempre uma <b>foto</b>, mesmo que o trabalho seja um vídeo.</td></tr>
+<tr><td><code>quadros</code></td><td>As telas do visualizador, na ordem. Cada quadro tem uma <b>foto</b> ou um <b>video</b>, e um <b>texto</b> que aparece embaixo.</td></tr>
+</table>
+
+<h3>Filtros</h3>
+<p>Você não cadastra filtros. Os botões de filtro são criados sozinhos a partir das categorias dos trabalhos, na ordem em que aparecem. O botão “Todos” sempre vem primeiro. Escreva a categoria sempre do mesmo jeito: “Videomaker” e “videomaker” viram dois botões diferentes.</p>
+
+<h3>Quadros</h3>
+<ul>
+  <li>Quadro de <b>foto</b>: fica na tela por cerca de 5 segundos.</li>
+  <li>Quadro de <b>vídeo</b>: passa para o próximo quando o vídeo termina. O vídeo toca sem som.</li>
+</ul>
+
+<h3>Exemplo completo, pronto para copiar</h3>
+<p>Cole o bloco abaixo dentro da lista <code>PROJETOS</code>, antes do <code>]</code> que fecha a lista. Antes de conferir, coloque a foto <code>post1.jpg</code> na pasta <code>fotos/instagram</code> e o vídeo <code>reels1.mp4</code> na pasta <code>videos/instagram</code>.</p>
+<pre>{
+  titulo: "Nome do trabalho",
+  cliente: "Nome da marca",
+  categoria: "Videomaker",
+  formato: "Reels · 30 segundos",
+  capa: "fotos/instagram/post1.jpg",
+  quadros: [
+    { foto: "fotos/instagram/post1.jpg", texto: "Texto que aparece embaixo da foto." },
+    { video: "videos/instagram/reels1.mp4", texto: "Texto que aparece embaixo do vídeo." },
+  ],
+},</pre>
+<div class="box warn"><b>Vírgulas e aspas:</b>
+<ul>
+  <li>Coloque vírgula depois de cada bloco <code>{ }</code> e depois de cada linha, como no exemplo.</li>
+  <li>Cada texto começa e termina com aspas (<code>"</code>). Não coloque aspas dentro do texto. Se precisar destacar uma palavra, use aspas simples: <code>'assim'</code>.</li>
+  <li>Não apague as chaves <code>{ }</code> nem os colchetes <code>[ ]</code>.</li>
+  <li>Os textos do exemplo são só para copiar. Troque por informações reais antes de publicar.</li>
+</ul></div>
+
+<h2 id="modelos">8. Galeria de modelos</h2>
+<p>A página <b>Galeria</b> (<code>modelos.html</code>) mostra modelos de entrega, com uma prévia ao vivo de cada um. Os cartões vêm da lista <code>MODELOS</code>, no arquivo <code>js/modelos.js</code>. <b>A galeria não lê as pastas sozinha:</b> cada modelo precisa estar escrito nessa lista.</p>
+<pre>const MODELOS = [
+  { titulo: "...", descricao: "...", link: "../Trabalhos/Galeria01/index.html" },
+  { titulo: "...", descricao: "...", link: "../Trabalhos/Galeria02/index.html" },
+];</pre>
+<table>
+<tr><th>Campo</th><th>O que colocar</th></tr>
+<tr><td><code>titulo</code></td><td>Nome que aparece no cartão.</td></tr>
+<tr><td><code>descricao</code></td><td>Uma frase explicando o modelo.</td></tr>
+<tr><td><code>link</code></td><td>Caminho até a página do modelo. O <code>../</code> sobe uma pasta (de Portfolio_duda para Duda) e depois entra em <code>Trabalhos</code>.</td></tr>
+</table>
+
+<h3>Adicionar um modelo novo (exemplo: Galeria03)</h3>
+<ol>
+  <li>Confirme que a pasta <code>Trabalhos\Galeria03</code> existe e que dentro dela há um arquivo <code>index.html</code>.</li>
+  <li>Abra o <code>js/modelos.js</code> com o Bloco de Notas.</li>
+  <li>Copie uma linha inteira (do <code>{</code> até a vírgula) e cole logo abaixo da última.</li>
+  <li>Troque título, descrição e link. O link fica assim: <code>"../Trabalhos/Galeria03/index.html"</code>.</li>
+</ol>
+<div class="box warn"><b>Atenção:</b> os links apontam para a pasta <code>Trabalhos</code>, que fica ao lado de <code>Portfolio_duda</code>, dentro da pasta <code>Duda</code>. As duas fazem parte do mesmo repositório, então os links funcionam no site publicado desde que a pasta <code>Duda</code> inteira seja publicada. Não mude o nome nem o lugar das pastas.</div>
+
+<h2 id="formatos">9. Tamanho e formato dos arquivos</h2>
+<table>
+<tr><th>Item</th><th>Formato</th><th>Recomendação</th></tr>
+<tr><td>Fotos dos trabalhos</td><td>.jpg (de preferência)</td><td>Vertical (9:16, como um story). Até cerca de 500 KB cada.</td></tr>
+<tr><td>Vídeos dos trabalhos</td><td>.mp4</td><td>Vertical (9:16). Curtos e leves. Quanto mais leve, mais rápido abre no celular.</td></tr>
+</table>
+<p>Nomes de arquivos e pastas:</p>
+<ul>
+  <li>Sem espaço e sem acento. Use <code>post1.jpg</code> em vez de <code>Foto do post.jpg</code>.</li>
+  <li>Maiúsculas e minúsculas importam para o site. <code>Eu.jpg</code> é diferente de <code>eu.jpg</code>.</li>
+  <li>Use só letras, números, <code>-</code> e <code>_</code>.</li>
+</ul>
+<p>O caminho escrito no <code>js/dados.js</code> tem que ser exatamente igual ao nome do arquivo e à pasta onde ele está.</p>
+
+<h2 id="publicar">10. Publicar</h2>
+<p>As mudanças feitas no computador só aparecem no site publicado depois de serem enviadas ao repositório do GitHub (commit e push). Quem faz isso é o <b>Mateus</b>, quando você pedir.</p>
+<div class="box warn">Um push publica o site na hora. Antes de pedir a publicação, abra o <code>index.html</code> e o <code>modelos.html</code> no computador e confira se não sobrou texto de exemplo.</div>
+
+<h2 id="problemas">11. Problemas comuns</h2>
+<table>
+<tr><th>O que aconteceu</th><th>O que fazer</th></tr>
+<tr><td>A página ficou em branco ou sem trabalhos</td><td>Quase sempre falta uma vírgula, aspas ou chave em <code>js/dados.js</code>. Desfaça a última mudança (Ctrl+Z) ou compare com o exemplo deste manual.</td></tr>
+<tr><td>A foto não aparece</td><td>Confira o caminho e o nome do arquivo. Maiúsculas importam (<code>Eu.jpg</code> é diferente de <code>eu.jpg</code>). Confira também se o arquivo está na pasta certa.</td></tr>
+<tr><td>O vídeo não toca</td><td>Use o formato .mp4. Confira o nome do arquivo e o caminho escrito no <code>js/dados.js</code>.</td></tr>
+<tr><td>Mudei e nada novo aparece</td><td>Atualize a página com <span class="k">Ctrl</span>+<span class="k">F5</span>. Isso força o navegador a buscar a versão nova.</td></tr>
+<tr><td>Um trabalho novo não aparece na lista</td><td>Confira se o bloco está dentro da lista <code>PROJETOS</code> e se tem vírgula depois do bloco anterior.</td></tr>
+<tr><td>Um modelo novo não aparece na Galeria</td><td>Confira se ele foi adicionado em <code>js/modelos.js</code> e se o link está certo.</td></tr>
+</table>
+<p>Se nada disso resolver, fale com o Mateus e diga qual foi a última coisa que você mudou.</p>
+
+</div></body>
+</html>

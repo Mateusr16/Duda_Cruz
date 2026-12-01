@@ -1,5 +1,23 @@
 # Diário de bordo
 
+## 2026-12-01 08:45 — Manual do portfólio
+- **O que mudou:** criados `Portfolio_duda/manual.html` (11 seções: resumo, mapa das pastas, foto, contatos, idade, abertura, trabalhos, galeria de modelos, formatos, publicar, problemas comuns) e `Portfolio_duda/LEIA-ME.txt`, no mesmo formato dos manuais das galerias. Rodapé do `index.html` ganhou o link "Manual do portfólio".
+- **Por quê:** pedido do Mateus: cada galeria tem manual, o portfólio também precisava de um.
+- **Como verificar:** abrir `Portfolio_duda/manual.html`; HTML aceito pelo parser; todos os campos citados (retrato, nascimento, contato, QUADROS_ABERTURA, PROJETOS, MODELOS etc.) existem em `dados.js`/`modelos.js` (grep); blocos de exemplo passam em `node --check`; captura do Chrome headless renderizada.
+- **Pendências:** nada commitado. O manual vai ficar público junto com o site.
+
+## 2026-12-01 08:30 — Galeria mostra os trabalhos da pasta Trabalhos
+- **O que mudou:** `Portfolio_duda/js/modelos.js` agora lista só os trabalhos: "Galeria 01 — Entrega de evento" (`../Trabalhos/Galeria01/index.html`) e "Galeria 02 — Álbum de fotografia" (`../Trabalhos/Galeria02/index.html`). Saíram a galeria repetida e o manual (links do github.io). Texto da introdução de `modelos.html` passou a falar em escolher entre trabalhos prontos.
+- **Por quê:** o Mateus apontou que a galeria aparecia duas vezes com o manual; a aba deve mostrar os trabalhos, que são os exemplos para o cliente escolher.
+- **Como verificar:** `grep` por manual.html/exemplo.html/github.io em modelos.js e modelos.html volta vazio; `MODELOS.length = 2`; captura do Chrome headless de `modelos.html` mostra as duas prévias diferentes.
+- **Pendências:** no site publicado, os links relativos só funcionam se o GitHub Pages publicar a raiz do repositório Duda_Cruz (não confirmado). Nada commitado.
+
+## 2026-12-01 08:25 — Contatos reais e galeria de modelos
+- **O que mudou:** `Portfolio_duda/js/dados.js` com WhatsApp (37) 98407-7078 (wa.me/5537984077078) e Instagram @eduarda_cruz_social_media; e-mail vazio e escondido (`main.js` + regra `.contato__email[hidden]` no CSS); links abrem em nova aba. Nova página `Portfolio_duda/modelos.html` (com `js/modelos.js` e `js/galeria-modelos.js`) mostrando galeria de entrega, exemplo e manual com prévia ao vivo e botões "Abrir em tela cheia" e "Ver no celular". Link "Galeria" no menu e seção "Modelos de entrega" na página principal. Pastas `fotos/instagram/` e `videos/instagram/` criadas. `CLAUDE.md` corrigido: a pasta Duda agora é o repositório Duda_Cruz.
+- **Por quê:** pedido do Mateus (/goal): portfólio como tela principal, contatos da Duda, conteúdo do Instagram e uma galeria para ver os outros HTMLs.
+- **Como verificar:** Chrome headless em servidor local: `emailVisivel=false`, Instagram e WhatsApp com links corretos e `_blank`, `navGaleria=true`, `chamada=true`; `scrollWidth=375` a 390px nas duas páginas; captura de desktop da galeria com as 3 prévias renderizadas; `node --check` sem erros.
+- **Pendências:** baixar fotos e vídeos do Instagram (o acesso automático foi bloqueado pelo ambiente) e trocar os projetos de exemplo; nada commitado nem publicado.
+
 ## 2026-11-30 13:27 — Criação do projeto
 - **O que mudou:** a pasta `Duda` passou a usar o padrão Modo Deus. Foram criados `CLAUDE.md`, `README.md`, `.claude/agents/orquestrador.md`, `.claude/agents/executor.md`, `.claude/settings.json`, a pasta vazia `.claude/skills/`, `memoria/plano.md` e este diário. Nada dentro de `Portfolio_duda/` ou `Trabalhos/` foi alterado.
 - **Por quê:** pedido do Mateus para a pasta funcionar pela skill modo-deus, com uma estrutura única na raiz cobrindo os dois projetos.

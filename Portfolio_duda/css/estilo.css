@@ -642,3 +642,166 @@ h2 { font-size: clamp(2.25rem, 5.6vw, 4.75rem); }
   }
   .js .surgir { opacity: 1; transform: none; }
 }
+
+/* Galeria de modelos */
+
+/* Topo com cinco links (inclui Galeria) em celulares estreitos */
+@media (max-width: 400px) {
+  .topo nav { gap: 0.5rem; }
+}
+
+/* Chamada na página inicial (index.html), antes do processo */
+.modelos-chamada {
+  padding: var(--secao) var(--margem);
+  background:
+    radial-gradient(50% 70% at 92% 10%, rgba(196, 84, 84, 0.4), transparent 72%),
+    linear-gradient(170deg, var(--vinho), var(--bordo-profundo));
+  color: var(--creme);
+}
+.modelos-chamada h2 { max-width: 18ch; margin-bottom: 1.25rem; }
+.modelos-chamada > p:not(.rotulo) {
+  max-width: 38rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  color: var(--creme-suave);
+}
+.modelos-chamada__botao {
+  display: inline-block;
+  padding: 0.9rem 1.4rem;
+  border-radius: 99px;
+  background: var(--creme);
+  color: var(--tinta);
+  font: 500 0.875rem/1 var(--mono);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.modelos-chamada__botao:hover { background: var(--champanhe); }
+
+/* Cabeçalho da galeria: versão baixa da .abertura */
+.modelos-abertura {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: calc(var(--topo-altura) + clamp(2.5rem, 7vw, 5rem)) clamp(3rem, 6vw, 5rem);
+}
+.modelos-abertura h1 {
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 7.4vw, 6.5rem);
+  line-height: 0.95;
+}
+.modelos-abertura .abertura__frase { max-width: 34rem; }
+.modelos-voltar {
+  display: inline-block;
+  margin-top: 2rem;
+  padding-block: 0.6rem;
+  font: 500 0.8125rem/1 var(--mono);
+  text-underline-offset: 0.3em;
+}
+.modelos-voltar:hover { text-decoration: underline; }
+
+/* Grade de modelos (fundo creme, como .trabalhos) */
+.modelos {
+  padding: var(--secao) var(--margem);
+  background:
+    radial-gradient(50% 40% at 100% 0, rgba(217, 163, 148, 0.38), transparent 72%),
+    radial-gradient(45% 35% at 0 100%, rgba(217, 163, 148, 0.26), transparent 72%),
+    var(--creme);
+  color: var(--tinta);
+}
+.modelos__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(3rem, 5vw, 4.5rem) clamp(1rem, 2vw, 1.75rem);
+}
+
+.modelo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* Moldura da prévia: 16:10 (computador) ou 9:16 (celular) */
+.modelo__moldura {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 1rem;
+  background: var(--vinho);
+  box-shadow: 0 1.25rem 3rem rgba(28, 6, 12, 0.22);
+}
+.modelo__moldura[data-formato="celular"] {
+  width: min(100%, 18rem);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+/* O quadro é desenhado no tamanho original e reduzido por --escala (definida em JS) */
+.modelo__quadro {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--quadro-largura, 1280px);
+  height: var(--quadro-altura, 800px);
+  border: 0;
+  transform: scale(var(--escala, 0.3));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.modelo__corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 1.1rem;
+}
+.modelo__titulo {
+  font: 700 clamp(1.5rem, 2.4vw, 1.9rem)/1.1 var(--titulo);
+  letter-spacing: -0.02em;
+}
+.modelo__descricao {
+  margin-top: 0.5rem;
+  color: var(--cinza);
+}
+.modelo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+.modelo__botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--linha);
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font: 500 0.8125rem/1 var(--mono);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.modelo__botao:hover { border-color: var(--tinta); }
+.modelo__botao--principal,
+.modelo__botao[aria-pressed="true"] {
+  border-color: var(--vinho);
+  background: var(--vinho);
+  color: var(--creme);
+}
+.modelo__botao--principal:hover { background: var(--bordo); border-color: var(--bordo); }
+
+/* Rodapé da galeria */
+.modelos-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--margem);
+  background: var(--tinta);
+  color: var(--creme-suave);
+  font: 400 0.75rem/1.4 var(--mono);
+}
+.modelos-rodape a { color: var(--creme); text-underline-offset: 0.25em; }
+
+@media (max-width: 759px) {
+  .modelos__grade { grid-template-columns: minmax(0, 1fr); }
+}
+
+.contato__email[hidden] { display: none; }

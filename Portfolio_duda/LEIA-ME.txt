@@ -1,0 +1,12 @@
+PORTFÓLIO — comece por aqui
+===========================
+
+1) Abra o arquivo  manual.html  (duplo clique). Ele explica tudo.
+
+Resumo rápido:
+  - Textos, contatos, idade e foto de perfil:  edite js/dados.js
+  - Fotos dos trabalhos:                       coloque em fotos/instagram
+  - Vídeos dos trabalhos:                      coloque em videos/instagram
+  - Modelos da página Galeria:                 edite js/modelos.js
+  - Para conferir:                             abra index.html (duplo clique)
+  - Para publicar:                             só o Mateus, com commit e push

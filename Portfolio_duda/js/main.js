@@ -36,16 +36,24 @@ function preencherPerfil() {
   retrato.alt = PERFIL.retratoDescricao;
 
   const email = $("[data-email]");
-  email.href = `mailto:${contato.email}`;
-  email.textContent = contato.email;
+  if (contato.email) {
+    email.href = `mailto:${contato.email}`;
+    email.textContent = contato.email;
+  } else {
+    email.hidden = true;
+  }
 
   const instagram = $("[data-instagram]");
   instagram.href = contato.instagram.link;
   instagram.textContent = `Instagram ${contato.instagram.usuario}`;
+  instagram.target = "_blank";
+  instagram.rel = "noopener";
 
   const whatsapp = $("[data-whatsapp]");
   whatsapp.href = contato.whatsapp.link;
   whatsapp.textContent = `WhatsApp ${contato.whatsapp.numero}`;
+  whatsapp.target = "_blank";
+  whatsapp.rel = "noopener";
 }
 
 /* Story da abertura */
