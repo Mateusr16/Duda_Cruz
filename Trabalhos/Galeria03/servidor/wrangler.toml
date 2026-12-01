@@ -8,5 +8,5 @@ compatibility_date = "2026-11-01"
 [vars]
 ORIGEM = "https://mateusr16.github.io"
 # Preencha com os dados da conta Cloudinary (não são secretos):
-CLOUD_NAME = ""
-API_KEY = ""
+CLOUD_NAME = "gksed8x6"
+API_KEY = "666554288471212"

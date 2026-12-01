@@ -1,5 +1,11 @@
 # Diário de bordo
 
+## 2026-12-01 13:20 — Galeria03 ligada à conta Cloudinary
+- **O que mudou:** `Trabalhos/Galeria03/config.js` com `cloudName: "gksed8x6"` e `uploadPreset: "galeria03"`; `servidor/wrangler.toml` com CLOUD_NAME e API_KEY (não são secretos).
+- **Por quê:** o Mateus criou a conta Cloudinary e o preset sem assinatura.
+- **Como verificar:** um envio real por curl (preset galeria03, tag `galeria03-teste`) voltou com `public_id ufx4shvixepur3wfnw6z`. A leitura de `image/list/galeria03-teste.json` voltou 401 ("Resources of type list are restricted").
+- **Pendências:** liberar "Resource list" em Configurações → Segurança → Restricted media types; sem isso a aba "Fotos da galera" fica vazia. Apagar no Cloudinary a imagem de teste (um quadrado bordô de 64px). Publicar o Worker (Node 22 ou pelo painel) e cadastrar API_SECRET e SENHA.
+
 ## 2026-12-01 13:10 — Galeria03: configuração do Wrangler para o Worker
 - **O que mudou:** criado `Trabalhos/Galeria03/servidor/wrangler.toml` (nome `galeria03-apagar`, ORIGEM do GitHub Pages, CLOUD_NAME e API_KEY vazios; os segredos ficam fora do arquivo). Criada a pasta `%APPDATA%
 pm`, que faltava e travava o npx.

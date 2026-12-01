@@ -53,6 +53,7 @@ Referências lidas (Pixieset, Pic-Time, ShootProof): primeira impressão imersiv
 - Cloudflare: o "acesso" dado pelo Mateus não aparece nesta sessão (sem conector nem wrangler). Worker será colado pelo painel.
 
 ## Feito
+- 01/12/2026 — Cloudinary ligado (gksed8x6 / galeria03); envio real ok. Falta liberar Resource list e publicar o Worker.
 - 01/12/2026 — V1 visual da aba Duda pronto e commitado (capa cinema, capítulos, editorial, surgir ao rolar, baixar). Falta V2 e o Worker no Cloudflare.
 - 01/12/2026 — Galeria03 etapas 1 a 3 prontas (núcleo, convidados.html, manual/LEIA-ME, cartão no portfólio). Etapa 4 (teste real de envio) aguarda o Mateus criar a conta Cloudinary e preencher cloudName + uploadPreset no config.js.
 - 01/12/2026 — E: `Portfolio_duda/manual.html` (11 seções) e `LEIA-ME.txt` criados; link "Manual do portfólio" no rodapé do index. Campos citados conferidos com grep; captura do Chrome headless ok.

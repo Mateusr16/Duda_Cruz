@@ -32,7 +32,7 @@ window.CONFIG = {
      cloudName: nome da sua conta no Cloudinary. Vazio = modo demonstração (fotos de exemplo, nada é enviado).
      uploadPreset: preset de envio "sem assinatura" criado no Cloudinary (usado na página de convidados).
      tag: nome único deste evento. Cada evento deve ter a sua, senão as fotos se misturam. */
-  cloudinary: { cloudName: "", uploadPreset: "", tag: "galeria03-convidados" },
+  cloudinary: { cloudName: "gksed8x6", uploadPreset: "galeria03", tag: "galeria03-convidados" },
 
   /* Fotos da galera para esconder na hora, sem apagar.
      Cole aqui o "public_id" da foto (aparece no painel do Cloudinary). Ex.: ["abc123xyz"] */
