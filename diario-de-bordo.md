@@ -1,5 +1,12 @@
 # Diário de bordo
 
+## 2026-12-01 13:10 — Galeria03: configuração do Wrangler para o Worker
+- **O que mudou:** criado `Trabalhos/Galeria03/servidor/wrangler.toml` (nome `galeria03-apagar`, ORIGEM do GitHub Pages, CLOUD_NAME e API_KEY vazios; os segredos ficam fora do arquivo). Criada a pasta `%APPDATA%
+pm`, que faltava e travava o npx.
+- **Por quê:** o conector do Cloudflare não chegou a esta sessão; a alternativa é publicar pelo Wrangler.
+- **Como verificar:** `npx wrangler whoami` roda até a checagem de versão.
+- **Pendências:** o Wrangler exige Node 22.12 ou mais novo (o PC tem a 20.3.1). Ou o Mateus atualiza o Node e faz o `wrangler login`, ou cola o Worker pelo painel. A conta Cloudinary ainda não foi criada.
+
 ## 2026-12-01 12:00 — Galeria03: visual novo da aba "Nossas fotos" (V1)
 - **O que mudou:** `Trabalhos/Galeria03/index.html`, `assets/js/app.js` e `assets/css/style.css`. Capa de cinema com zoom lento (Ken Burns) e título grande; fotos agrupadas em capítulos (um por subpasta de `assets/fotos`; no modo demonstração: Cerimônia, Festa e Detalhes) com atalhos no topo; arranjo editorial (foto grande, pares e trios); fotos surgem suavemente ao rolar a página, com reserva que mostra tudo o que já está na tela; botão "Baixar" e contador "N / M" no visualizador; textura leve de grão de filme.
 - **Por quê:** o Mateus achou a galeria "muito simples, sem graça". Ideias tiradas de Pixieset, Pic-Time e ShootProof.

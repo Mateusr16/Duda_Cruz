@@ -1,0 +1,12 @@
+# Configuração do Worker que apaga fotos da galera (Galeria03).
+# Publicar: npx wrangler deploy
+# Segredos (digitados por você, nunca aqui): npx wrangler secret put API_SECRET / SENHA
+name = "galeria03-apagar"
+main = "apagar-worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ORIGEM = "https://mateusr16.github.io"
+# Preencha com os dados da conta Cloudinary (não são secretos):
+CLOUD_NAME = ""
+API_KEY = ""
