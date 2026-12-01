@@ -1,5 +1,11 @@
 # Diário de bordo
 
+## 2026-12-01 13:45 — Galeria03: Cloudinary funcionando de ponta a ponta
+- **O que mudou:** nenhum arquivo do site. O Mateus liberou "Resource list" no Cloudinary.
+- **Por quê:** sem isso a aba "Fotos da galera" não conseguia ler as fotos enviadas.
+- **Como verificar:** `image/list/galeria03-teste.json` → HTTP 200 com a foto de teste (`ufx4shvixepur3wfnw6z`, nome "Teste do Claude"). No Chrome headless, com a tag trocada por um instante para `galeria03-teste` (o config.js foi restaurado depois), a aba da galera mostrou a foto real do Cloudinary e o nome, sem a faixa de demonstração. A tag real `galeria03-convidados` volta 404 porque ainda não há fotos; o app trata isso como lista vazia.
+- **Pendências:** publicar o Worker e cadastrar API_SECRET e SENHA para o botão Apagar funcionar de verdade. A foto de teste pode ser apagada na Biblioteca de Mídia.
+
 ## 2026-12-01 13:20 — Galeria03 ligada à conta Cloudinary
 - **O que mudou:** `Trabalhos/Galeria03/config.js` com `cloudName: "gksed8x6"` e `uploadPreset: "galeria03"`; `servidor/wrangler.toml` com CLOUD_NAME e API_KEY (não são secretos).
 - **Por quê:** o Mateus criou a conta Cloudinary e o preset sem assinatura.
