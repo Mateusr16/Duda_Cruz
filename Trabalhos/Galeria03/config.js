@@ -47,5 +47,5 @@ window.CONFIG = {
   /* ----- Modo Duda: apagar fotos da galera pela própria galeria -----
      Deixe vazio ("") se não quiser esse botão. Para ligar, veja o manual (seção 8, opção c).
      A senha NÃO fica aqui: ela fica só no Cloudflare. */
-  moderacao: { endereco: "" }   // endereço do Worker (ex.: https://apagar-galeria.SEU-USUARIO.workers.dev). Vazio = botão de apagar desligado.
+  moderacao: { endereco: "https://galeria03-apagar.mateus-r-s-o16.workers.dev" }   // endereço do Worker (ex.: https://apagar-galeria.SEU-USUARIO.workers.dev). Vazio = botão de apagar desligado.
 };

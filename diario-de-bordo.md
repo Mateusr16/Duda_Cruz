@@ -1,5 +1,11 @@
 # Diário de bordo
 
+## 2026-12-01 14:30 — Galeria03: Worker de apagar no ar
+- **O que mudou:** `Trabalhos/Galeria03/config.js` com `moderacao.endereco` = https://galeria03-apagar.mateus-r-s-o16.workers.dev. O Mateus publicou o Worker pelo painel do Cloudflare e cadastrou as variáveis.
+- **Por quê:** liga o botão Apagar do Modo Duda (`?duda`).
+- **Como verificar:** OPTIONS → 204 com `Access-Control-Allow-Origin: https://mateusr16.github.io`; POST com senha errada → 401 `{"erro":"Senha incorreta"}`. O app manda `{senha, public_id}`, os mesmos campos que o Worker lê.
+- **Pendências:** a exclusão com a senha certa precisa ser feita pelo Mateus, porque só ele tem a senha. O botão na galeria só funciona a partir do site publicado (CORS). Para funcionar de file://, faltaria o push.
+
 ## 2026-12-01 13:45 — Galeria03: Cloudinary funcionando de ponta a ponta
 - **O que mudou:** nenhum arquivo do site. O Mateus liberou "Resource list" no Cloudinary.
 - **Por quê:** sem isso a aba "Fotos da galera" não conseguia ler as fotos enviadas.
