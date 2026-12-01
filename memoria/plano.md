@@ -53,6 +53,7 @@ Referências lidas (Pixieset, Pic-Time, ShootProof): primeira impressão imersiv
 - Cloudflare: o "acesso" dado pelo Mateus não aparece nesta sessão (sem conector nem wrangler). Worker será colado pelo painel.
 
 ## Feito
+- 01/12/2026 — Galeria03 completa: envio (Cloudinary), exibição e exclusão (Worker) comprovados de verdade. Falta: push (Mateus), trocar a SENHA, V2 visual.
 - 01/12/2026 — Item 1 do /goal OK: envio + lista + exibição real na aba galera. Falta só o Worker (item 2).
 - 01/12/2026 — Cloudinary ligado (gksed8x6 / galeria03); envio real ok. Falta liberar Resource list e publicar o Worker.
 - 01/12/2026 — V1 visual da aba Duda pronto e commitado (capa cinema, capítulos, editorial, surgir ao rolar, baixar). Falta V2 e o Worker no Cloudflare.

@@ -1,5 +1,11 @@
 # Diário de bordo
 
+## 2026-12-01 14:50 — Galeria03: botão Apagar comprovado de verdade
+- **O que mudou:** nenhum arquivo do site. O Mateus rodou a exclusão com a senha certa pelo PowerShell.
+- **Por quê:** faltava provar o item 2 do pedido (a Duda apagar foto errada).
+- **Como verificar:** o Worker respondeu `ok: True`. A lista `image/list/galeria03-teste.json`, que antes mostrava `ufx4shvixepur3wfnw6z`, ficou sem fotos. A cadeia inteira funciona: senha → Worker → assinatura com API_SECRET → Cloudinary apagou.
+- **Pendências:** a senha apareceu em texto na conversa; recomendado trocar a SENHA no Cloudflare. Push com o Mateus; depois dele, testar o botão na galeria publicada (`?duda#galera`). V2 do visual (mural polaroid e modo telão) continua na fila.
+
 ## 2026-12-01 14:30 — Galeria03: Worker de apagar no ar
 - **O que mudou:** `Trabalhos/Galeria03/config.js` com `moderacao.endereco` = https://galeria03-apagar.mateus-r-s-o16.workers.dev. O Mateus publicou o Worker pelo painel do Cloudflare e cadastrou as variáveis.
 - **Por quê:** liga o botão Apagar do Modo Duda (`?duda`).
