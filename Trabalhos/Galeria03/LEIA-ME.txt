@@ -1,0 +1,15 @@
+GALERIA 03 — FOTOS DA GALERA — comece por aqui
+==============================================
+
+1) Abra o arquivo  manual.html  (duplo clique). Ele explica tudo, inclusive
+   como ligar o Cloudinary (feito uma vez só).
+
+Resumo rápido:
+  - Fotos da Duda ......... assets/fotos   (ordem = ordem dos nomes: 01.jpg, 02.jpg...)
+  - Vídeos da Duda ........ assets/video
+  - Imagem da capa ........ assets/capa    (opcional)
+  - Depois de mexer nas fotos e vídeos: duplo clique em  atualizar-galeria.bat
+  - Abra o ................ index.html
+  - Fotos da galera ....... os convidados enviam pelo convidados.html
+  - Nomes, data e textos .. edite o config.js (inclusive o bloco cloudinary)
+  - Nunca coloque o API Secret do Cloudinary no config.js

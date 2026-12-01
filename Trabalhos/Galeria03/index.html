@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  GALERIA 03 — página de entrega de fotos e vídeos do evento.
+  Você normalmente NÃO precisa mexer aqui.
+    • Textos, nomes, data e Cloudinary ..... config.js
+    • Fotos, vídeos e capa ................. pastas dentro de "assets" + duplo clique em atualizar-galeria.bat
+    • Visual (cores, letras, espaçamentos) . assets/css/style.css
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3ee">
+<title>Galeria</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- CAPA: imagem ocupando a tela inteira, com o nome do evento -->
+<header class="capa">
+  <img class="capa-foto" id="capaFoto" alt="Foto de capa" hidden>
+  <div class="capa-texto">
+    <p class="apresenta" id="apresenta"></p>
+    <h1 class="titulo" id="titulo"></h1>
+    <p class="subtitulo" id="subtitulo"></p>
+    <p class="data" id="data"></p>
+    <button type="button" class="btn btn-ver" id="verFotos">Ver fotos ↓</button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ABAS: ficam fixas no topo ao rolar. #galera no endereço abre a aba da galera -->
+  <nav class="abas" id="abas" role="tablist" aria-label="Galerias">
+    <button type="button" role="tab" class="aba" id="tabDuda" data-aba="duda" aria-controls="painelDuda" aria-selected="true" tabindex="0">Nossas fotos</button>
+    <button type="button" role="tab" class="aba" id="tabGalera" data-aba="galera" aria-controls="painelGalera" aria-selected="false" tabindex="-1">Fotos da galera</button>
+  </nav>
+
+  <!-- ABA 1: fotos e vídeos da Duda -->
+  <section class="painel" id="painelDuda" role="tabpanel" aria-labelledby="tabDuda">
+    <p class="faixa-demo" id="demoDuda" hidden>Modo demonstração: as fotos aqui são exemplos da internet. Para usar as suas, coloque-as em assets/fotos e dê duplo clique em atualizar-galeria.bat.</p>
+    <div class="grade" id="gradeDuda"></div>
+    <p class="vazio" id="vazioDuda" hidden></p>
+  </section>
+
+  <!-- ABA 2: fotos enviadas pelos convidados -->
+  <section class="painel" id="painelGalera" role="tabpanel" aria-labelledby="tabGalera" hidden>
+
+    <div class="convidar">
+      <div class="convidar-texto">
+        <h2 id="convidarTitulo"></h2>
+        <p id="convidarTexto"></p>
+        <div class="link-linha">
+          <input type="text" id="linkConvidados" readonly aria-label="Link para enviar fotos">
+          <button type="button" class="btn" id="btnCopiar">Copiar link</button>
+          <button type="button" class="btn" id="btnCompartilhar" hidden>Compartilhar</button>
+        </div>
+        <a class="btn btn-grande" id="btnEnviar" href="convidados.html">Enviar minhas fotos</a>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="qr" id="qr" role="img" aria-label="QR code com o link para enviar fotos"></div>
+    </div>
+
+    <p class="faixa-demo" id="demoGalera" hidden>Modo demonstração: configure o Cloudinary no config.js</p>
+    <div class="grade" id="gradeGalera"></div>
+    <p class="vazio" id="vazioGalera" hidden></p>
+  </section>
+
+</main>
+
+<footer class="rodape" id="assinatura"></footer>
+
+<!-- VISUALIZADOR em tela cheia (foto ou vídeo). Abre ao clicar em um item. -->
+<dialog class="visualizador" id="visualizador" aria-label="Visualizador de fotos e vídeos">
+  <div class="v-palco" id="vPalco"></div>
+  <button type="button" class="v-fechar" id="vFechar" aria-label="Fechar">×</button>
+  <button type="button" class="v-nav v-ant" id="vAnt" aria-label="Foto anterior">‹</button>
+  <button type="button" class="v-nav v-prox" id="vProx" aria-label="Próxima foto">›</button>
+  <p class="v-legenda" id="vLegenda"></p>
+</dialog>
+
+<!-- Ordem importa: 1) suas configurações  2) lista de arquivos (gerada)  3) QR code  4) o código da página -->
+<script src="config.js"></script>
+<script src="assets/js/galeria.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3ee">
+<title>Mande suas fotos</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<main class="cv">
+
+  <header class="cv-topo">
+    <p class="cv-evento" id="cv-evento-titulo"></p>
+    <p class="cv-data" id="cv-evento-data"></p>
+    <h1 class="cv-titulo">Mande suas fotos 📸</h1>
+    <p class="cv-texto">Escolha fotos da festa. Elas aparecem na hora na galeria.</p>
+  </header>
+
+  <p class="cv-faixa" id="cv-demo" hidden>Modo demonstração: o envio ainda não está ligado. Configure o Cloudinary no config.js.</p>
+
+  <div class="cv-form" id="cv-form">
+
+    <section class="cv-bloco">
+      <label class="cv-rotulo" for="cv-nome">Seu nome <span class="cv-opc">(opcional)</span></label>
+      <input class="cv-input" id="cv-nome" type="text" maxlength="60" autocomplete="name" placeholder="Como você se chama?">
+    </section>
+
+    <section class="cv-bloco">
+      <div class="cv-botoes">
+        <button class="cv-btn" type="button" id="cv-btn-galeria">Escolher da galeria</button>
+        <button class="cv-btn cv-btn-2" type="button" id="cv-btn-camera">Tirar foto agora</button>
+      </div>
+      <input id="cv-arq-galeria" type="file" accept="image/*" multiple hidden>
+      <input id="cv-arq-camera" type="file" accept="image/*" capture="environment" hidden>
+      <p class="cv-aviso" id="cv-aviso" role="status" hidden></p>
+    </section>
+
+    <section class="cv-bloco">
+      <ul class="cv-lista" id="cv-lista"></ul>
+      <p class="cv-vazio" id="cv-vazio">Nenhuma foto escolhida ainda.</p>
+      <button class="cv-btn cv-btn-envio" type="button" id="cv-enviar" disabled>Enviar fotos</button>
+      <p class="cv-resumo" id="cv-resumo" role="status" aria-live="polite"></p>
+    </section>
+
+  </div>
+
+  <section class="cv-sucesso" id="cv-sucesso" hidden>
+    <p class="cv-sucesso-txt" id="cv-sucesso-txt"></p>
+    <a class="cv-btn cv-btn-envio" href="index.html#galera">Ver fotos da galera</a>
+    <button class="cv-btn cv-btn-2 cv-btn-envio" type="button" id="cv-mais">Enviar mais</button>
+  </section>
+
+  <p class="cv-voltar"><a href="index.html">← Ver a galeria</a></p>
+
+</main>
+<script src="config.js"></script>
+<script src="assets/js/convidados.js"></script>
+</body>
+</html>

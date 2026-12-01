@@ -1,0 +1,6 @@
+Coloque aqui os VÍDEOS do evento (mp4, mov, webm).
+
+Eles aparecem na aba "Nossas fotos", depois das fotos, com um ícone de play.
+Dica: use vídeos leves para a página abrir rápido.
+
+Depois de colocar os vídeos, dê duplo clique em atualizar-galeria.bat (fica na pasta Galeria03).

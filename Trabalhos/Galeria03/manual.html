@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual — Galeria 03 (Fotos da galera)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a17;--cream:#f7f3ee;--terra:#b5573b;--line:#e4dcd2;--code:#ece5da;--muted:#6b635b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:820px;margin:auto;padding:48px 22px 90px}
+h1{font:600 40px/1.15 Fraunces,Georgia,serif;margin:0 0 6px}
+h2{font:600 26px/1.2 Fraunces,Georgia,serif;margin:56px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font:600 15px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--terra);margin:28px 0 6px}
+p{margin:8px 0}
+.lead{color:var(--muted);font-size:18px}
+code,.k{background:var(--code);border-radius:5px;padding:1px 7px;font:14px Consolas,monospace}
+pre{background:var(--ink);color:var(--cream);border-radius:10px;padding:18px 20px;overflow:auto;font:14px/1.6 Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--terra);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.box{background:#fff;border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:8px;padding:14px 18px;margin:16px 0}
+.warn{border-left-color:#b5822d}
+ol,ul{padding-left:22px}li{margin:5px 0}
+.toc a{color:var(--terra);text-decoration:none}.toc a:hover{text-decoration:underline}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>Manual — Galeria 03</h1>
+<p class="lead">Fotos da galera: a página do evento tem duas abas. Em <b>Nossas fotos</b>, as suas fotos e vídeos. Em <b>Fotos da galera</b>, as fotos que os convidados enviam pelo celular.</p>
+
+<p class="toc">
+<a href="#resumo">1. Resumo</a> ·
+<a href="#pastas">2. Mapa das pastas</a> ·
+<a href="#duda">3. Fotos e vídeos da Duda</a> ·
+<a href="#textos">4. Textos, nomes e data</a> ·
+<a href="#cloud">5. Ligar o Cloudinary</a> ·
+<a href="#novo">6. Um evento novo</a> ·
+<a href="#compartilhar">7. Compartilhar com os convidados</a> ·
+<a href="#apagar">8. Apagar ou esconder uma foto</a> ·
+<a href="#limites">9. Limites do plano grátis</a> ·
+<a href="#demo">10. Modo demonstração</a> ·
+<a href="#problemas">11. Problemas comuns</a>
+</p>
+
+<h2 id="resumo">1. Resumo em poucas linhas</h2>
+<ul>
+  <li>As fotos e vídeos da Duda ficam em <code>assets/fotos</code> e <code>assets/video</code>. Depois de colocá-los, dê duplo clique em <code>atualizar-galeria.bat</code>.</li>
+  <li>As fotos da galera chegam pela página <code>convidados.html</code>, são guardadas no Cloudinary e aparecem na aba <b>Fotos da galera</b>.</li>
+  <li>Nomes, data e textos ficam no <code>config.js</code>. Abra o <code>index.html</code> (ou atualize com <span class="k">F5</span>) para ver as mudanças.</li>
+  <li>Para a aba da galera funcionar de verdade, é preciso ligar o Cloudinary uma vez (seção 5).</li>
+</ul>
+
+<h2 id="pastas">2. Mapa das pastas</h2>
+<pre>Galeria03/
+├─ index.html              a página do evento (não precisa mexer)
+├─ convidados.html         a página em que os convidados enviam as fotos
+├─ config.js               ★ nomes, data, textos e Cloudinary
+├─ manual.html             este manual
+├─ LEIA-ME.txt             resumo rápido
+├─ atualizar-galeria.bat   ★ duplo clique depois de mexer nas fotos e vídeos
+├─ gerar_galeria.py        o que o .bat executa
+└─ assets/
+   ├─ fotos/               ★ as fotos da Duda (ordem = ordem dos nomes)
+   ├─ video/               ★ os vídeos da Duda
+   ├─ capa/                imagem da janelinha da capa (opcional)
+   ├─ css/                 visual (cores, fontes, layout)
+   └─ js/
+      ├─ galeria.js        lista de arquivos (gerada sozinha — não editar)
+      └─ app.js            código que monta a página</pre>
+<p>★ = o que você usa no dia a dia.</p>
+
+<h2 id="duda">3. Fotos e vídeos da Duda</h2>
+<ol>
+  <li>Coloque as fotos em <code>assets/fotos</code> e os vídeos em <code>assets/video</code>.</li>
+  <li>Dê duplo clique em <code>atualizar-galeria.bat</code>.</li>
+  <li>Abra o <code>index.html</code> no navegador (ou atualize com <span class="k">F5</span>).</li>
+</ol>
+<p>A ordem segue a ordem dos nomes dos arquivos: numere (<code>01.jpg</code>, <code>02.jpg</code>, … <code>10.jpg</code>) para controlar a sequência. Pode separar em subpastas. Sempre que colocar, tirar ou renomear arquivos, rode o <code>atualizar-galeria.bat</code> de novo.</p>
+<div class="box">Se o <code>.bat</code> mostrar “Python não encontrado”, instale o Python em python.org (marque “Add to PATH”) e rode de novo.</div>
+
+<h2 id="textos">4. Textos, nomes e data</h2>
+<p>Abra o <code>config.js</code> com o Bloco de Notas ou VS Code. Troque só o que está entre aspas, mantenha as vírgulas no fim das linhas, salve e aperte <span class="k">F5</span>. Os campos que existem hoje:</p>
+<table>
+<tr><th>Campo</th><th>Onde aparece</th></tr>
+<tr><td><code>evento.titulo</code></td><td>título grande, na capa</td></tr>
+<tr><td><code>evento.subtitulo</code></td><td>embaixo do título, na capa</td></tr>
+<tr><td><code>evento.data</code></td><td>data, na capa</td></tr>
+<tr><td><code>textos.apresenta</code></td><td>texto pequeno acima do título</td></tr>
+<tr><td><code>textos.abaDuda</code></td><td>nome da primeira aba (“Nossas fotos”)</td></tr>
+<tr><td><code>textos.abaGalera</code></td><td>nome da segunda aba (“Fotos da galera”)</td></tr>
+<tr><td><code>textos.galeraVazia</code></td><td>mensagem quando ainda não há fotos da galera</td></tr>
+<tr><td><code>textos.convidarTitulo</code></td><td>título do bloco “Chame a galera”</td></tr>
+<tr><td><code>textos.convidarTexto</code></td><td>texto do bloco “Chame a galera”</td></tr>
+<tr><td><code>textos.assinatura</code></td><td>rodapé</td></tr>
+<tr><td><code>atualizarGaleraACada</code></td><td>segundos entre uma atualização e outra da aba da galera (0 = não atualiza sozinho)</td></tr>
+</table>
+
+<h2 id="cloud">5. Ligar o Cloudinary (uma vez por conta)</h2>
+<p>O Cloudinary guarda as fotos que os convidados enviam. Basta fazer isso uma vez para a conta; depois, é só repetir o nome da tag em eventos novos (seção 6).</p>
+<ol>
+  <li>Crie uma conta grátis em <b>cloudinary.com</b>.</li>
+  <li>No painel, copie o <b>Cloud name</b>.</li>
+  <li>Vá em <b>Settings → Upload → Upload presets → Add upload preset</b>.
+    <ul>
+      <li><b>Signing mode:</b> “Unsigned”.</li>
+      <li><b>Folder:</b> pode sugerir <code>galeria03</code>.</li>
+      <li><b>Allowed formats:</b> <code>jpg,png,webp,heic</code> (limita a imagens).</li>
+      <li>Defina um <b>tamanho máximo</b> de arquivo.</li>
+    </ul>
+  </li>
+  <li>Salve e copie o <b>nome do preset</b>.</li>
+  <li>Vá em <b>Settings → Security</b> e, em <b>Restricted media types</b>, <b>DESMARQUE “Resource list”</b>. Sem isso, a aba da galera não consegue listar as fotos.</li>
+  <li>Abra o <code>config.js</code> e preencha:
+<pre>cloudinary: { cloudName: "seu-cloud-name", uploadPreset: "nome-do-preset", tag: "galeria03-convidados" },</pre>
+  </li>
+</ol>
+<div class="box warn"><b>Atenção:</b> nunca coloque o <b>API Secret</b> no <code>config.js</code>. Esse arquivo vai para o site. Só o Cloud name e o nome do preset (Unsigned) vão nele.</div>
+
+<h2 id="novo">6. Um evento novo</h2>
+<p>Cada evento deve ter a sua própria tag, senão as fotos de um evento se misturam com as de outro. Troque o valor de <code>cloudinary.tag</code> no <code>config.js</code> por um nome único, por exemplo <code>festa-ana-2026-12</code>. Use letras minúsculas, números e hífens, sem espaços.</p>
+
+<h2 id="compartilhar">7. Compartilhar com os convidados</h2>
+<ul>
+  <li>O link é o <b>endereço publicado</b> da página <code>convidados.html</code>. Na aba <b>Fotos da galera</b>, o botão Copiar, o botão Compartilhar e o QR code já mostram esse link.</li>
+  <li>No computador, o endereço começa com <code>file://</code> e <b>só funciona no seu computador</b>. Os convidados só conseguem enviar fotos depois que a galeria estiver publicada em uma hospedagem (por exemplo, GitHub Pages).</li>
+  <li>Antes de mandar o link ou o QR code, teste pelo celular, com o endereço publicado.</li>
+</ul>
+
+<h2 id="apagar">8. Apagar ou esconder uma foto</h2>
+<h3>(a) Apagar de vez</h3>
+<ol>
+  <li>Entre no Cloudinary e abra a <b>Media Library</b> (Biblioteca de mídia).</li>
+  <li>Encontre a foto (filtre pela tag do evento) e exclua.</li>
+  <li>A foto some da galeria em até cerca de 1 minuto, por causa do cache.</li>
+</ol>
+<p>Isso também funciona pelo celular, abrindo o site do Cloudinary no navegador.</p>
+<h3>(b) Esconder na hora, sem apagar</h3>
+<ol>
+  <li>Copie o <b>public_id</b> da foto (aparece no painel do Cloudinary).</li>
+  <li>Cole esse código na lista <code>ocultar</code> do <code>config.js</code>, por exemplo <code>ocultar: ["abc123xyz"]</code>.</li>
+  <li>Publique a galeria de novo (a mudança precisa ir para o site).</li>
+</ol>
+
+<h2 id="limites">9. Limites do plano grátis</h2>
+<p>O plano gratuito do Cloudinary tem um limite mensal de armazenamento e de uso. Para festas normais, costuma sobrar. Além disso, as fotos são reduzidas no celular do convidado antes do envio, o que economiza espaço e tempo. Se o evento for muito grande, confira o painel do Cloudinary antes da festa.</p>
+
+<h2 id="demo">10. Modo demonstração</h2>
+<p>Com <code>mostrarDemo: true</code> no <code>config.js</code>, quando não há fotos reais a página mostra exemplos da internet, com a faixa “Modo demonstração”. Isso acontece, por exemplo, quando o Cloudinary ainda não foi preenchido (<code>cloudName</code> vazio) ou quando ainda não há fotos enviadas.</p>
+<p>Para entregar de verdade, use <code>mostrarDemo: false</code>. Nesse caso, nenhum exemplo aparece.</p>
+
+<h2 id="problemas">11. Problemas comuns</h2>
+<table>
+<tr><th>O que aconteceu</th><th>O que fazer</th></tr>
+<tr><td>A aba da galera está vazia, mesmo com envios</td><td>Confirme que “Resource list” está desmarcado em Settings → Security do Cloudinary. Confira também se a <code>tag</code> do <code>config.js</code> é a mesma usada no envio.</td></tr>
+<tr><td>Erro “Upload preset not found”</td><td>O nome do <code>uploadPreset</code> está errado, ou o preset não está com Signing mode “Unsigned”.</td></tr>
+<tr><td>Apaguei a foto, mas ela continua aparecendo</td><td>Espere cerca de 1 minuto e atualize a página.</td></tr>
+<tr><td>Mudei algo e não aparece</td><td>Dê <span class="k">Ctrl</span>+<span class="k">F5</span> na página. Se for uma foto da Duda, rode antes o <code>atualizar-galeria.bat</code>.</td></tr>
+<tr><td>Continuam aparecendo exemplos</td><td>Com <code>mostrarDemo: true</code>, os exemplos aparecem quando não há fotos reais. Preencha o Cloudinary ou use <code>mostrarDemo: false</code>.</td></tr>
+<tr><td>A página ficou em branco</td><td>Provavelmente faltou uma aspa ou vírgula no <code>config.js</code>. Desfaça a última alteração.</td></tr>
+</table>
+
+</div></body>
+</html>

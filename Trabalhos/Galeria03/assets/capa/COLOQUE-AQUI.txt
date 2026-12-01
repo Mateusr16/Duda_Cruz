@@ -1,0 +1,6 @@
+Coloque aqui UMA imagem (jpg, png ou webp) para a capa da galeria, a primeira coisa que aparece.
+
+Opcional: se a pasta ficar vazia, a capa usa a primeira foto da pasta fotos.
+Se tiver mais de uma imagem aqui, só a primeira (por nome) será usada.
+
+Depois de colocar a imagem, dê duplo clique em atualizar-galeria.bat (fica na pasta Galeria03).

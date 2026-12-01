@@ -1,5 +1,11 @@
 # Diário de bordo
 
+## 2026-12-01 10:30 — Galeria03: fotos da galera com Cloudinary
+- **O que mudou:** nova pasta `Trabalhos/Galeria03` com `index.html` (capa + abas "Nossas fotos" e "Fotos da galera", visualizador em tela cheia, bloco "Chame a galera" com link, copiar, compartilhar e QR code), `convidados.html` (página separada para os convidados enviarem fotos: nome, galeria ou câmera, redução no celular, progresso, envio sem login ao Cloudinary com a tag do evento), `config.js`, `gerar_galeria.py` + `atualizar-galeria.bat`, `manual.html`, `LEIA-ME.txt`. Cartão "Galeria 03 — Fotos da galera" em `Portfolio_duda/js/modelos.js`.
+- **Por quê:** pedido do Mateus: galeria nova em que a Duda posta fotos e vídeos e os convidados mandam as deles por um link próprio; aparecem na hora; a Duda pode apagar (pela Biblioteca de Mídia do Cloudinary, ou esconder na hora pela lista `ocultar`).
+- **Como verificar:** `node --check` em config.js, app.js, galeria.js e convidados.js sem erro. Chrome headless: as duas abas renderizam (16 itens de exemplo na aba da Duda, 6 da galera, todos carregados), sem rolagem lateral a 500px; QR code gerado; na página dos convidados, um envio simulado aceitou a imagem, recusou um .txt com aviso e terminou com "Demonstração: nenhuma foto foi enviada."; o portfólio mostra os 3 cartões.
+- **Pendências:** envio real não testado. Falta o Mateus criar a conta Cloudinary, criar o upload preset não assinado, liberar "Resource list" e preencher `cloudName` e `uploadPreset` no `config.js` (passo a passo na seção 5 do manual). Os nomes das telas do Cloudinary no manual não foram conferidos no painel real. Nada enviado ao GitHub.
+
 ## 2026-12-01 09:15 — Tirado o botão "Ver no celular" da galeria
 - **O que mudou:** `Portfolio_duda/js/galeria-modelos.js` não cria mais o botão "Ver no celular" nem o modo de prévia 9:16; `css/estilo.css` perdeu a regra da moldura de celular. Cada cartão ficou só com "Abrir em tela cheia".
 - **Por quê:** pedido do Mateus: quem abre no celular já está no celular, e a prévia não permite interagir com a galeria, então a opção não fazia sentido.

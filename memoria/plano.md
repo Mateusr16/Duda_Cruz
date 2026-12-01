@@ -28,7 +28,26 @@ O portfólio continua como tela principal. Pedidos:
 
 - E. **Manual do portfólio** `Portfolio_duda/manual.html` + `Portfolio_duda/LEIA-ME.txt`, no formato dos manuais das galerias (seções numeradas, índice, linguagem simples). Pronto quando o HTML for válido, todo nome de arquivo e de campo citado existir de verdade no projeto, e o manual for acessível pelo rodapé do portfólio.
 
+## Tarefa atual — Galeria03 com fotos dos convidados (Cloudinary)
+Decisões do Mateus: Cloudinary; fotos dos convidados aparecem na hora; a Duda precisa poder apagar; modelo totalmente novo; aba "Fotos da galera" com link próprio para convidados enviarem.
+
+Desenho:
+- `Trabalhos/Galeria03/` no padrão das outras: `config.js` (editável), `gerar_galeria.py` + `atualizar-galeria.bat` (lista as mídias da Duda em `assets/js/galeria.js`), `assets/{fotos,video,capa,css,js}`, `index.html`, `convidados.html`, `manual.html`, `LEIA-ME.txt`.
+- `index.html`: capa + abas "Nossas fotos" (fotos e vídeos da Duda, arquivos locais) e "Fotos da galera" (lista do Cloudinary). Visualizador em tela cheia. Botão "Convidar a galera" com link e QR code de `convidados.html`.
+- `convidados.html`: página separada para o convidado pôr o nome, escolher fotos e enviar (compressão no navegador, envio sem login via upload preset não assinado, com tag do evento).
+- Leitura da lista: `https://res.cloudinary.com/<cloud>/image/list/<tag>.json` (exige liberar "Resource list" nas configurações de segurança do Cloudinary).
+- Apagar: a Duda apaga na Biblioteca de Mídia do Cloudinary (seguro, sem expor a chave secreta). Atalho extra: lista `ocultar` no `config.js`.
+- Sem Cloudinary configurado: modo demonstração (exemplos marcados), para a prévia no portfólio.
+- Entrada "Galeria 03" em `Portfolio_duda/js/modelos.js`.
+
+Etapas:
+1. Núcleo (config, gerador, index com abas, CSS/JS). Pronto: `index.html` abre no Chrome headless sem erro de JS nas duas abas, em modo demonstração.
+2. `convidados.html` + envio. Pronto: abre sem erro; com Cloudinary vazio mostra aviso de demonstração; código de envio monta o FormData correto (conferido por leitura).
+3. Manual, LEIA-ME e entrada no portfólio. Pronto: manual cita só campos que existem; cartão Galeria 03 aparece em `modelos.html`.
+4. Teste real de envio: depende do Mateus criar a conta Cloudinary e passar cloud name + upload preset.
+
 ## Feito
+- 01/12/2026 — Galeria03 etapas 1 a 3 prontas (núcleo, convidados.html, manual/LEIA-ME, cartão no portfólio). Etapa 4 (teste real de envio) aguarda o Mateus criar a conta Cloudinary e preencher cloudName + uploadPreset no config.js.
 - 01/12/2026 — E: `Portfolio_duda/manual.html` (11 seções) e `LEIA-ME.txt` criados; link "Manual do portfólio" no rodapé do index. Campos citados conferidos com grep; captura do Chrome headless ok.
 - 01/12/2026 — D: `modelos.html` mostra só os trabalhos (Galeria01 e Galeria02) via `../Trabalhos/GaleriaXX/index.html`; sem manual nem duplicata. Captura no Chrome headless com as 2 prévias renderizadas. Para novos trabalhos: acrescentar um item em `js/modelos.js`.
 - 01/12/2026 — A: contatos reais aplicados; e-mail vazio escondido (`.contato__email[hidden]`). Verificado no Chrome headless.
