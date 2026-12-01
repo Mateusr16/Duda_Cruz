@@ -1,5 +1,11 @@
 # Diário de bordo
 
+## 2026-12-01 09:15 — Tirado o botão "Ver no celular" da galeria
+- **O que mudou:** `Portfolio_duda/js/galeria-modelos.js` não cria mais o botão "Ver no celular" nem o modo de prévia 9:16; `css/estilo.css` perdeu a regra da moldura de celular. Cada cartão ficou só com "Abrir em tela cheia".
+- **Por quê:** pedido do Mateus: quem abre no celular já está no celular, e a prévia não permite interagir com a galeria, então a opção não fazia sentido.
+- **Como verificar:** `node --check js/galeria-modelos.js` ok; `grep` por "Ver no celular" e `data-formato` sem resultado; captura do Chrome headless mostra os 2 cartões só com "Abrir em tela cheia".
+- **Pendências:** push fica com o Mateus.
+
 ## 2026-12-01 09:00 — Raiz do site abre o portfólio
 - **O que mudou:** criado `index.html` na raiz da pasta Duda, que redireciona para `Portfolio_duda/index.html`.
 - **Por quê:** o GitHub Pages do repositório Duda_Cruz publica a raiz; sem `index.html` lá, mostrava o `README.md` em vez do portfólio.

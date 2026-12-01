@@ -1,21 +1,17 @@
 /* Monta a grade de modelos (modelos.html) a partir de MODELOS (js/modelos.js).
    Cada prévia é a página real dentro de um iframe, desenhada em 1280x800
-   (ou 390x844 no modo celular) e reduzida com transform: scale até caber na moldura. */
+   e reduzida com transform: scale até caber na moldura. */
 (function () {
-  var FORMATOS = {
-    desktop: { largura: 1280, altura: 800 },
-    celular: { largura: 390, altura: 844 }
-  };
+  var QUADRO = { largura: 1280, altura: 800 };
 
   var lista = document.querySelector("[data-modelos]");
   if (!lista || typeof MODELOS === "undefined") return;
 
   // escala = largura da moldura / largura do quadro original
   function ajustarEscala(moldura) {
-    var formato = FORMATOS[moldura.dataset.formato] || FORMATOS.desktop;
-    moldura.style.setProperty("--quadro-largura", formato.largura + "px");
-    moldura.style.setProperty("--quadro-altura", formato.altura + "px");
-    moldura.style.setProperty("--escala", moldura.clientWidth / formato.largura);
+    moldura.style.setProperty("--quadro-largura", QUADRO.largura + "px");
+    moldura.style.setProperty("--quadro-altura", QUADRO.altura + "px");
+    moldura.style.setProperty("--escala", moldura.clientWidth / QUADRO.largura);
   }
 
   var observador = new ResizeObserver(function (entradas) {
@@ -30,7 +26,6 @@
 
     var moldura = document.createElement("div");
     moldura.className = "modelo__moldura";
-    moldura.dataset.formato = "desktop";
 
     var quadro = document.createElement("iframe");
     quadro.className = "modelo__quadro";
@@ -61,21 +56,7 @@
     abrir.rel = "noopener";
     abrir.textContent = "Abrir em tela cheia";
 
-    var celular = document.createElement("button");
-    celular.type = "button";
-    celular.className = "modelo__botao";
-    celular.setAttribute("aria-pressed", "false");
-    celular.textContent = "Ver no celular";
-    celular.addEventListener("click", function () {
-      var estavaNoCelular = moldura.dataset.formato === "celular";
-      moldura.dataset.formato = estavaNoCelular ? "desktop" : "celular";
-      celular.setAttribute("aria-pressed", String(!estavaNoCelular));
-      celular.textContent = estavaNoCelular ? "Ver no celular" : "Ver no computador";
-      ajustarEscala(moldura);
-    });
-
     acoes.appendChild(abrir);
-    acoes.appendChild(celular);
     corpo.appendChild(titulo);
     corpo.appendChild(descricao);
     corpo.appendChild(acoes);
