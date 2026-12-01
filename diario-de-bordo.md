@@ -1,5 +1,11 @@
 # Diário de bordo
 
+## 2026-12-01 09:00 — Raiz do site abre o portfólio
+- **O que mudou:** criado `index.html` na raiz da pasta Duda, que redireciona para `Portfolio_duda/index.html`.
+- **Por quê:** o GitHub Pages do repositório Duda_Cruz publica a raiz; sem `index.html` lá, mostrava o `README.md` em vez do portfólio.
+- **Como verificar:** Chrome headless abrindo o `index.html` da raiz termina no portfólio (título e seção `.abertura` presentes). No site: https://mateusr16.github.io/Duda_Cruz/ deve abrir o portfólio após o push.
+- **Pendências:** commit e push, aguardando o Mateus.
+
 ## 2026-12-01 08:45 — Manual do portfólio
 - **O que mudou:** criados `Portfolio_duda/manual.html` (11 seções: resumo, mapa das pastas, foto, contatos, idade, abertura, trabalhos, galeria de modelos, formatos, publicar, problemas comuns) e `Portfolio_duda/LEIA-ME.txt`, no mesmo formato dos manuais das galerias. Rodapé do `index.html` ganhou o link "Manual do portfólio".
 - **Por quê:** pedido do Mateus: cada galeria tem manual, o portfólio também precisava de um.
