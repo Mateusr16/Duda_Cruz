@@ -25,6 +25,8 @@ const PASTA = { fotos: "assets/fotos/", video: "assets/video/", capa: "assets/ca
 const CLOUD = String(CL.cloudName || "").trim();
 const TAG = String(CL.tag || "").trim();
 const OCULTAR = new Set(Array.isArray(C.ocultar) ? C.ocultar : []);
+const MODERA = String((C.moderacao && C.moderacao.endereco) || "").trim();   // Worker que apaga fotos (Modo Duda)
+const DUDA = new URLSearchParams(location.search).has("duda");               // abrir com ?duda ativa o Modo Duda
 const ATUALIZA = Math.max(0, Number(C.atualizarGaleraACada) || 0);
 const DEMO_ON = C.mostrarDemo !== false;
 const reduz = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -141,6 +143,7 @@ $("gradeDuda").addEventListener("click", e => {
 /* ---------- 6. Aba "Fotos da galera" (convidados, Cloudinary) ---------- */
 let galeraItens = [];          // itens no formato do visualizador
 let galeraChave = null;        // para não redesenhar a grade à toa
+const APAGADAS = new Set();    // fotos apagadas nesta visita (não voltam pelo cache até recarregar)
 let carregando = false;
 let timer = null;
 
@@ -168,14 +171,14 @@ function urlCloud(r, w) {
 
 function montaItensCloudinary(lista) {
   return lista
-    .filter(r => r && r.public_id && r.format && r.version && !OCULTAR.has(r.public_id))
+    .filter(r => r && r.public_id && r.format && r.version && !OCULTAR.has(r.public_id) && !APAGADAS.has(r.public_id))
     .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")) || (Number(b.version) || 0) - (Number(a.version) || 0))
     .map(r => {
       const nome = String((r.context && r.context.custom && r.context.custom.nome) || "").trim();
       return {
         tipo: "foto", src: urlCloud(r, 900), full: urlCloud(r, 2000),
         alt: `Foto enviada por ${nome || SEM_NOME}`, nome, legenda: `Enviado por ${nome || SEM_NOME}`,
-        w: r.width, h: r.height
+        w: r.width, h: r.height, pid: r.public_id
       };
     });
 }
@@ -220,13 +223,17 @@ function desenhaGalera(itens, vazioTxt) {
   const chave = itens.map(i => i.src).join("|");
   if (chave !== galeraChave) {
     galeraChave = chave;
+    const mostrarApagar = botoesApagarVisiveis();
     $("gradeGalera").innerHTML = itens.map((it, i) => {
       const dim = it.w && it.h ? ` width="${Number(it.w)}" height="${Number(it.h)}"` : "";
       const quem = it.nome ? `<strong>${esc(it.nome)}</strong>` : SEM_NOME;
+      const apagar = mostrarApagar
+        ? `<button type="button" class="btn-apagar" data-apagar="${i}">${ICONE_LIXEIRA}Apagar</button>`
+        : "";
       return `<figure class="item galera-item">` +
         `<button type="button" class="abrir" data-i="${i}">` +
         `<img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy" decoding="async"${dim}></button>` +
-        `<figcaption>Enviado por ${quem}</figcaption></figure>`;
+        `<figcaption>Enviado por ${quem}</figcaption>${apagar}</figure>`;
     }).join("");
   }
   mostraVazio("vazioGalera", itens.length ? "" : vazioTxt);
@@ -234,6 +241,132 @@ function desenhaGalera(itens, vazioTxt) {
 $("gradeGalera").addEventListener("click", e => {
   const b = e.target.closest("[data-i]");
   if (b) abrirVisualizador(galeraItens, Number(b.dataset.i), b);
+});
+
+/* ---------- 6b. Modo Duda: apagar fotos da galera pela própria galeria ----------
+   Só aparece com ?duda no endereço. A senha fica só na sessionStorage desta aba. */
+const ICONE_LIXEIRA = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zM7 9h2v9H7zM11 9h2v9h-2zM15 9h2v9h-2z"/></svg>`;
+const DUDA_CHAVE = "galeriaDudaSenha";
+let dudaAtivo = DUDA;
+let faixaDuda = null;
+let senhaDuda = lerSenhaDuda();
+
+function lerSenhaDuda() {
+  try { return sessionStorage.getItem(DUDA_CHAVE) || ""; } catch (e) { return ""; }
+}
+function gravarSenhaDuda(s) {
+  senhaDuda = s;
+  try { if (s) sessionStorage.setItem(DUDA_CHAVE, s); else sessionStorage.removeItem(DUDA_CHAVE); } catch (e) { /* sem sessionStorage: pede de novo */ }
+}
+
+// botões Apagar: sempre na demonstração; com o Worker configurado, só depois da senha
+function botoesApagarVisiveis() {
+  if (!dudaAtivo) return false;
+  if (!CLOUD) return true;
+  return !!MODERA && !!senhaDuda;
+}
+
+function iniciaModoDuda() {
+  if (!dudaAtivo) return;
+  faixaDuda = document.createElement("div");
+  faixaDuda.className = "faixa-duda";
+  faixaDuda.innerHTML =
+    `<p class="faixa-duda-titulo"><strong>Modo Duda</strong></p>` +
+    `<p id="dudaMsg" class="faixa-duda-msg" role="status"></p>` +
+    `<form id="dudaForm" class="faixa-duda-form" hidden>` +
+      `<input type="password" id="dudaSenhaCampo" aria-label="Senha" placeholder="Senha" autocomplete="off">` +
+      `<button type="submit" class="faixa-duda-entrar">Entrar</button>` +
+    `</form>` +
+    `<div class="faixa-duda-acoes"><button type="button" id="dudaSair">Sair</button></div>`;
+  ABAS.galera.painel.prepend(faixaDuda);
+  $("dudaForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const s = $("dudaSenhaCampo").value;
+    if (!s) return;
+    $("dudaSenhaCampo").value = "";
+    gravarSenhaDuda(s);
+    atualizaFaixaDuda();
+    redesenhaGaleraDuda();
+  });
+  $("dudaSair").addEventListener("click", sairModoDuda);
+  atualizaFaixaDuda();
+}
+
+function atualizaFaixaDuda(aviso) {
+  if (!faixaDuda) return;
+  let msg;
+  if (!CLOUD) msg = "Modo demonstração: o botão Apagar só simula, nada é apagado de verdade.";
+  else if (!MODERA) msg = "Para apagar por aqui, configure moderacao.endereco no config.js (veja o manual, seção Apagar).";
+  else if (!senhaDuda) msg = "Digite a senha para liberar o botão Apagar nas fotos.";
+  else msg = "Pronto. Toque em Apagar na foto que quiser tirar de vez.";
+  $("dudaMsg").textContent = aviso || msg;
+  $("dudaForm").hidden = !(CLOUD && MODERA && !senhaDuda);
+}
+
+function redesenhaGaleraDuda() {
+  galeraChave = null;   // força a grade a ser desenhada de novo
+  desenhaGalera(galeraItens, galeraItens.length ? "" : (T.galeraVazia || ""));
+}
+
+function tirarDaTela(foto) {
+  galeraItens = galeraItens.filter(x => x !== foto);
+  redesenhaGaleraDuda();
+}
+
+function sairModoDuda() {
+  dudaAtivo = false;
+  gravarSenhaDuda("");
+  if (faixaDuda) faixaDuda.remove();
+  faixaDuda = null;
+  try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { /* ignora */ }
+  redesenhaGaleraDuda();
+}
+
+async function apagarFotoDuda(i, botao) {
+  const foto = galeraItens[i];
+  if (!foto || !botoesApagarVisiveis()) return;
+  if (!confirm("Apagar esta foto de vez?")) return;
+
+  if (!CLOUD) {                       // demonstração: só simula
+    tirarDaTela(foto);
+    atualizaFaixaDuda("Demonstração: nada foi apagado.");
+    return;
+  }
+
+  botao.disabled = true;
+  let r, j = {};
+  try {
+    r = await fetch(MODERA, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ senha: senhaDuda, public_id: foto.pid })
+    });
+    try { j = await r.json(); } catch (e) { j = {}; }
+  } catch (e) {
+    botao.disabled = false;
+    atualizaFaixaDuda("Não foi possível falar com o servidor agora. Tente de novo em instantes.");
+    return;
+  }
+
+  if (r.status === 401) {             // senha errada: esquece a senha e pede de novo
+    gravarSenhaDuda("");
+    atualizaFaixaDuda("Senha incorreta");
+    redesenhaGaleraDuda();
+    return;
+  }
+  if (r.ok && j.ok) {
+    APAGADAS.add(foto.pid);
+    tirarDaTela(foto);
+    atualizaFaixaDuda("Foto apagada.");
+    return;
+  }
+  botao.disabled = false;
+  atualizaFaixaDuda(String(j.erro || "Não foi possível apagar agora. Tente de novo."));
+}
+
+$("gradeGalera").addEventListener("click", e => {
+  const b = e.target.closest("[data-apagar]");
+  if (b) apagarFotoDuda(Number(b.dataset.apagar), b);
 });
 
 // atualiza sozinho enquanto a aba da galera estiver aberta e a página visível
@@ -378,6 +511,7 @@ dlg.addEventListener("touchend", e => {
 
 /* ---------- Início ---------- */
 desenhaDuda();
+iniciaModoDuda();
 ativar(nomeDoHash());
 if (aba !== "galera") carregarGalera();   // deixa a aba da galera pronta antes de abrir
 })();

@@ -564,3 +564,56 @@ main { min-height: 40vh; }
 @media (min-width: 480px) {
   .cv-botoes { grid-template-columns: 1fr 1fr; }
 }
+
+/* Modo Duda */
+.faixa-duda {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  background: var(--texto);
+  color: var(--bg);
+  font-size: 14px;
+}
+.faixa-duda-titulo { margin: 0; }
+.faixa-duda-msg { margin: 0; color: var(--bg-2); }
+.faixa-duda-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.faixa-duda-form[hidden] { display: none; }
+.faixa-duda input {
+  flex: 1 1 180px;
+  min-height: 40px;
+  padding: 8px 10px;
+  background: var(--papel);
+  color: var(--texto);
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+}
+.faixa-duda button {
+  min-height: 40px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--bg);
+  border: 1px solid var(--bg-2);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.faixa-duda button:hover { background: var(--bg); color: var(--texto); }
+.faixa-duda .faixa-duda-entrar { background: var(--terra); border-color: var(--terra); color: #fff; }
+.faixa-duda .faixa-duda-entrar:hover { background: var(--terra-2); border-color: var(--terra-2); }
+.faixa-duda-acoes { justify-self: start; }
+.btn-apagar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 7px 12px;
+  background: var(--papel);
+  color: var(--terra-2);
+  border: 1px solid var(--terra);
+  border-radius: 2px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-apagar:hover { background: var(--terra); color: #fff; }
+.btn-apagar:disabled { opacity: .5; cursor: wait; }
+.btn-apagar svg { flex: none; }

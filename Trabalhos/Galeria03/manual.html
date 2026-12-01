@@ -64,6 +64,7 @@ ol,ul{padding-left:22px}li{margin:5px 0}
 ├─ LEIA-ME.txt             resumo rápido
 ├─ atualizar-galeria.bat   ★ duplo clique depois de mexer nas fotos e vídeos
 ├─ gerar_galeria.py        o que o .bat executa
+├─ servidor/               apagar-worker.js: Worker do "Modo Duda" (opcional)
 └─ assets/
    ├─ fotos/               ★ as fotos da Duda (ordem = ordem dos nomes)
    ├─ video/               ★ os vídeos da Duda
@@ -145,6 +146,17 @@ ol,ul{padding-left:22px}li{margin:5px 0}
   <li>Cole esse código na lista <code>ocultar</code> do <code>config.js</code>, por exemplo <code>ocultar: ["abc123xyz"]</code>.</li>
   <li>Publique a galeria de novo (a mudança precisa ir para o site).</li>
 </ol>
+<h3>(c) Apagar pela própria galeria (Modo Duda)</h3>
+<p>Assim, com um botão <b>Apagar</b> em cada foto da aba "Fotos da galera". Essa configuração é feita uma vez, por você:</p>
+<ol>
+  <li>Crie uma conta grátis no <b>Cloudflare</b> (cloudflare.com).</li>
+  <li>Crie um <b>Worker</b> (Workers &amp; Pages → Create) e, em <b>Edit code</b>, cole o conteúdo de <code>servidor/apagar-worker.js</code>. Clique em Deploy.</li>
+  <li>Nas configurações do Worker, crie as variáveis <code>CLOUD_NAME</code>, <code>API_KEY</code>, <code>API_SECRET</code> (as três vêm do Cloudinary, em Settings → API Keys), <code>SENHA</code> (a senha que a Duda vai digitar) e <code>ORIGEM</code> (o endereço do site, por exemplo <code>https://mateusr16.github.io</code>). Marque <b>API_SECRET</b> e <b>SENHA</b> como secretas (Encrypt).</li>
+  <li>Copie o endereço que termina em <code>.workers.dev</code> e cole em <code>moderacao.endereco</code> no <code>config.js</code>.</li>
+  <li>Publique a galeria de novo.</li>
+  <li>Para usar, abra a galeria com <code>?duda</code> no fim do endereço (por exemplo, <code>index.html?duda</code>). Digite a senha uma vez; depois é só tocar em Apagar na foto.</li>
+</ol>
+<p><b>Atenção:</b> a senha e a API Secret ficam só no Cloudflare, nunca no <code>config.js</code>.</p>
 
 <h2 id="limites">9. Limites do plano grátis</h2>
 <p>O plano gratuito do Cloudinary tem um limite mensal de armazenamento e de uso. Para festas normais, costuma sobrar. Além disso, as fotos são reduzidas no celular do convidado antes do envio, o que economiza espaço e tempo. Se o evento for muito grande, confira o painel do Cloudinary antes da festa.</p>

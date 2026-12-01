@@ -42,5 +42,10 @@ window.CONFIG = {
 
   /* true  = se não houver fotos, mostra exemplos da internet (com a faixa "Modo demonstração").
      false = nada de exemplo (use quando for entregar de verdade). */
-  mostrarDemo: true
+  mostrarDemo: true,
+
+  /* ----- Modo Duda: apagar fotos da galera pela própria galeria -----
+     Deixe vazio ("") se não quiser esse botão. Para ligar, veja o manual (seção 8, opção c).
+     A senha NÃO fica aqui: ela fica só no Cloudflare. */
+  moderacao: { endereco: "" }   // endereço do Worker (ex.: https://apagar-galeria.SEU-USUARIO.workers.dev). Vazio = botão de apagar desligado.
 };

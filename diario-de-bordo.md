@@ -1,5 +1,11 @@
 # Diário de bordo
 
+## 2026-12-01 11:15 — Galeria03: Modo Duda com botão Apagar
+- **O que mudou:** `Trabalhos/Galeria03/servidor/apagar-worker.js` (função do Cloudflare Workers que guarda a chave do Cloudinary e apaga a foto após conferir a senha); `config.js` ganhou `moderacao.endereco`; `app.js` e `style.css` ganharam o "Modo Duda" (abrir a galeria com `?duda`, digitar a senha, botão Apagar em cada foto da galera); manual seção 8(c).
+- **Por quê:** o Mateus escolheu a opção B: apagar pela própria galeria, sem expor a chave secreta no site público.
+- **Como verificar:** assinatura SHA-1 do worker igual à do `crypto` do Node; worker com senha errada → 401, OPTIONS → 204 com CORS para mateusr16.github.io, código inválido → 400; Chrome headless: `?duda#galera` mostra a faixa e 6 botões, sem `?duda` nenhum; clique em Apagar (demonstração) removeu o item (6 → 5) com "Demonstração: nada foi apagado."; grep por API_SECRET/SENHA no front-end vazio.
+- **Pendências:** publicar o Worker, cadastrar CLOUD_NAME, API_KEY, API_SECRET, SENHA (pelo Mateus, no painel) e preencher `moderacao.endereco`; conta Cloudinary ainda não criada.
+
 ## 2026-12-01 10:30 — Galeria03: fotos da galera com Cloudinary
 - **O que mudou:** nova pasta `Trabalhos/Galeria03` com `index.html` (capa + abas "Nossas fotos" e "Fotos da galera", visualizador em tela cheia, bloco "Chame a galera" com link, copiar, compartilhar e QR code), `convidados.html` (página separada para os convidados enviarem fotos: nome, galeria ou câmera, redução no celular, progresso, envio sem login ao Cloudinary com a tag do evento), `config.js`, `gerar_galeria.py` + `atualizar-galeria.bat`, `manual.html`, `LEIA-ME.txt`. Cartão "Galeria 03 — Fotos da galera" em `Portfolio_duda/js/modelos.js`.
 - **Por quê:** pedido do Mateus: galeria nova em que a Duda posta fotos e vídeos e os convidados mandam as deles por um link próprio; aparecem na hora; a Duda pode apagar (pela Biblioteca de Mídia do Cloudinary, ou esconder na hora pela lista `ocultar`).
