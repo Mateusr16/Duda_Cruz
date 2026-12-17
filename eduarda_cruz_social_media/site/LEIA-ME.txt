@@ -1,0 +1,17 @@
+SITE DA EDUARDA CRUZ — comece por aqui
+======================================
+
+Para trocar ou adicionar TRABALHOS do portfolio:
+  - Coloque as fotos e videos em   trabalhos/<nome-do-trabalho>/
+    (tocam em ordem de nome: 01.jpg, 02.mp4, 03.jpg...)
+  - Nomes, servico e categoria:    edite o config.js (parte "trabalhos")
+  - De duplo clique em             atualizar-trabalhos.bat
+  - Abra o                         index.html
+
+Trabalho novo: crie a pasta em trabalhos/ (sem acento ou espaco)
+e copie um bloco { ... } no config.js com o mesmo nome de pasta.
+
+Contatos (WhatsApp, Instagram, e-mail): tambem no config.js.
+
+Antes de publicar: troque  mostrarDemo: true  por  false  no config.js,
+para nao aparecer nenhuma foto ou video de exemplo da internet.

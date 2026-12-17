@@ -1,0 +1,3 @@
+Coloque aqui as fotos (.jpg .png .webp) e os videos (.mp4) deste trabalho.
+Eles tocam em ordem de nome: 01.jpg, 02.mp4, 03.jpg...
+Depois de colocar, de duplo clique em atualizar-trabalhos.bat

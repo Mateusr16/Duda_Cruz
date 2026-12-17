@@ -1,0 +1,209 @@
+{
+  "main": {
+    "id": "fb60cfbae6433574",
+    "type": "split",
+    "children": [
+      {
+        "id": "97a81541dc7c8d27",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3d846ae44ccc2c72",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "memoria/plano.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "plano"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "da20a76157b489d8",
+    "type": "split",
+    "children": [
+      {
+        "id": "5758756078b9f168",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "554eb9aff955c378",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de arquivos"
+            }
+          },
+          {
+            "id": "187c111fcf65b7fc",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Procurar"
+            }
+          },
+          {
+            "id": "9ff39978be59e45c",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f6339d4961e0e230",
+    "type": "split",
+    "children": [
+      {
+        "id": "49f48ccfc896873f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5dec98dd74f9a0a4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "memoria/plano.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Links inversos"
+            }
+          },
+          {
+            "id": "c4858f7888e5dcd5",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "memoria/plano.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Links de saída"
+            }
+          },
+          {
+            "id": "5165c88877191b37",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "5b89d4480018c3bc",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas as propriedades"
+            }
+          },
+          {
+            "id": "59b01be7ab36d9c9",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "memoria/plano.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Sumário"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir a troca rápida": false,
+      "graph:Abrir visualização em gráfico": false,
+      "canvas:Criar novo canvas": false,
+      "daily-notes:Abrir a nota de hoje": false,
+      "templates:Inserir modelo": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Criar nova base": false
+    }
+  },
+  "active": "3d846ae44ccc2c72",
+  "lastOpenFiles": [
+    "README.md",
+    "memoria/plano.md",
+    "site/LEIA-ME.txt",
+    "site/sedBSJ8gq",
+    "site/sedzGeTfn",
+    "site/trabalhos/cafe-grao-nobre/01 teste.jpg",
+    "site/js/trabalhos-gerado.js",
+    "site/sedGv4xew",
+    "site/js/sed6Xcxax",
+    "site/js/ui.js.tmp.17144.1257157858ff",
+    "site/js/ui.js.tmp.17144.0472ec53d5cf",
+    "site/index.html.tmp.17144.cd7749394b34",
+    "site/index.html.tmp.17144.23c1adc00ad0",
+    "CLAUDE.md",
+    "diario-de-bordo.md"
+  ]
+}
